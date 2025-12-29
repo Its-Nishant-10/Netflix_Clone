@@ -1,0 +1,351 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Martel+Sans:wght@600&display=swap');
+
+:root {
+    --netflix-red: #e50914;
+    --netflix-dark: #141414;
+    --text-white: #ffffff;
+    --gray-border: #333;
+    --gray-text: #b3b3b3;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    color: var(--text-white);
+    overflow-x: hidden;
+}
+
+.main {
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.8) 100%), url("bg.jpg");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    border-bottom: 8px solid #222;
+}
+
+.box {
+    height: 100%;
+    width: 100%;
+    opacity: 0.6; /* Overlay opacity */
+    position: absolute;
+    top: 0;
+    background-color: black;
+    z-index: 1;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Netflix Logo Text Style if Image missing */
+.logo {
+    color: var(--netflix-red);
+    font-size: 3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: -2px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+nav div button {
+    margin-left: 10px;
+}
+
+.hero {
+    font-family: 'Martel Sans', sans-serif;
+    height: calc(100% - 90px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+    text-align: center;
+    gap: 20px;
+}
+
+.hero > :nth-child(1) {
+    font-size: 3rem;
+    font-weight: 700;
+    max-width: 800px;
+}
+
+.hero > :nth-child(2) {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.hero > :nth-child(3) {
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.separation {
+    height: 8px;
+    background-color: #232323;
+    position: relative;
+    z-index: 20;
+}
+
+.btn {
+    padding: 6px 16px;
+    font-weight: 500;
+    color: white;
+    background-color: rgba(0,0,0,0.4);
+    border-radius: 4px;
+    border: 1px solid #aaa;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background-color: rgba(0,0,0,0.6);
+}
+
+.btn-red {
+    background-color: var(--netflix-red);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.5rem;
+    font-weight: 500;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-red:hover {
+    background-color: #c11119;
+}
+
+.btn-red-sm {
+    background-color: var(--netflix-red);
+    color: white;
+    border: none;
+    padding: 7px 17px;
+}
+.btn-red-sm:hover {
+    background-color: #c11119;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.main input {
+    padding: 16px 20px;
+    color: white;
+    font-size: 1rem;
+    border-radius: 4px;
+    background-color: rgba(23, 23, 23, 0.7);
+    border: 1px solid #555;
+    min-width: 350px;
+}
+
+.first {
+    display: flex;
+    justify-content: center;
+    max-width: 1200px;
+    margin: auto;
+    color: white;
+    align-items: center;
+    padding: 70px 45px;
+    gap: 50px;
+}
+
+.secImg {
+    position: relative;
+    flex: 1;
+}
+
+.secImg img {
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+.secImg video {
+    position: absolute;
+    top: 20%;
+    left: 13%;
+    max-width: 73%;
+    max-height: 54%;
+    z-index: 1;
+}
+
+/* Adjust video positioning for different sections if consistent sizing logic applies */
+.first.third .secImg video {
+    top: 10%;
+    left: 18%;
+    max-width: 63%;
+}
+
+section.first > div:not(.secImg) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+section.first > div :nth-child(1) {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+section.first > div :nth-child(2) {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+.faq h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 40px;
+}
+
+.faq {
+    background: black;
+    color: white;
+    padding: 70px 45px;
+    border-bottom: 8px solid #222;
+}
+
+.faqbox-container {
+    max-width: 800px;
+    margin: auto;
+    margin-bottom: 10px;
+}
+
+.faqbox {
+    background-color: #2d2d2d;
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: background-color 0.2s;
+    user-select: none;
+    margin-bottom: 2px;
+}
+
+.faqbox:hover {
+    background-color: #414141;
+}
+
+.faqbox svg {
+    transition: transform 0.2s ease;
+}
+
+/* Rotate icon when active */
+.faqbox.active svg {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    background-color: #2d2d2d;
+    padding: 24px;
+    font-size: 1.2rem;
+    display: none; /* Hidden by default */
+    border-top: 1px solid black;
+    line-height: 1.5;
+}
+
+.faq-answer.show {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    color: #737373;
+    max-width: 1000px;
+    margin: auto;
+    padding: 70px 45px;
+}
+
+footer .questions {
+    padding-bottom: 30px;
+    font-size: 1rem;
+}
+
+.footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    font-size: 0.9rem;
+}
+
+.footer a {
+    color: #737373;
+    text-decoration: none;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.footer-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 960px) {
+    .hero > :nth-child(1) { font-size: 2.5rem; }
+    .hero > :nth-child(2) { font-size: 1.2rem; }
+    
+    .first {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 20px;
+    }
+    
+    .first.second {
+        flex-direction: column-reverse;
+    }
+
+    section.first > div :nth-child(1) { font-size: 2rem; }
+    section.first > div :nth-child(2) { font-size: 1.2rem; }
+
+    .faq h2 { font-size: 2rem; }
+}
+
+@media screen and (max-width: 600px) {
+    .main input { min-width: 100%; margin-bottom: 10px; }
+    .hero-buttons { flex-direction: column; }
+    .footer { grid-template-columns: 1fr 1fr; }
+    nav { padding: 0 5%; }
+}
