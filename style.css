@@ -1962,3 +1962,304 @@ ol {
       display: none !important;
    }
 }
+
+/* ============================================================
+   NEW FEATURES CSS
+   ============================================================ */
+
+/* ---------- Toast Notifications ---------- */
+.toast-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(40,40,40,0.95);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: var(--white);
+  padding: 12px 22px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.35s var(--ease-bounce) both;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.toast.fadeout {
+  animation: toastOut 0.4s ease forwards;
+}
+
+.toast-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #46d369;
+  flex-shrink: 0;
+}
+
+.toast-dot.red { background: var(--red); }
+
+@keyframes toastIn {
+  from { opacity:0; transform: translateY(20px) scale(0.95); }
+  to   { opacity:1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity:1; transform: translateY(0); }
+  to   { opacity:0; transform: translateY(10px); }
+}
+
+/* ---------- Back to Top Button ---------- */
+.back-to-top {
+  position: fixed;
+  bottom: 38px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  background: rgba(229,9,20,0.85);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 500;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.35s, transform 0.35s var(--ease-smooth), background 0.2s;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(229,9,20,0.4);
+}
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: var(--red-hover);
+  transform: translateY(-3px);
+}
+
+/* ---------- Continue Watching Row ---------- */
+.progress-bar-wrap {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+/* ---------- Search Results Overlay ---------- */
+.search-results-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 900;
+  padding: 100px 4% 40px;
+  display: none;
+  overflow-y: auto;
+}
+.search-results-overlay.open {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+.search-results-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gray-300);
+  margin-bottom: 24px;
+}
+.search-results-title span {
+  color: var(--white);
+}
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.search-result-card {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s;
+  position: relative;
+}
+.search-result-card:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-hover);
+}
+.search-result-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+.search-result-card .src-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding: 18px 10px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.search-no-results {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--gray-300);
+}
+.search-no-results h2 { font-size: 1.5rem; margin-bottom: 10px; }
+
+/* ---------- Profiles Page ---------- */
+.profiles-page {
+  min-height: 100vh;
+  background: var(--darker);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.profiles-page .logo {
+  position: absolute;
+  top: 28px;
+  left: 5%;
+}
+.profiles-heading {
+  font-size: 3.2rem;
+  font-weight: 500;
+  margin-bottom: 50px;
+  letter-spacing: 0;
+}
+.profiles-grid {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+.profile-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.profile-tile:hover .profile-avatar-wrap {
+  outline: 3px solid var(--white);
+}
+.profile-tile:hover .profile-tile-name {
+  color: var(--white);
+}
+.profile-avatar-wrap {
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  outline: 3px solid transparent;
+  transition: outline 0.2s;
+}
+.profile-avatar-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.profile-avatar-wrap .profile-avatar-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.profile-tile-name {
+  font-size: 1rem;
+  color: var(--gray-300);
+  transition: color 0.2s;
+}
+.profile-add-tile .profile-avatar-wrap {
+  background: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-add-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--gray-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.manage-profiles-btn {
+  padding: 10px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--gray-300);
+  border: 1px solid var(--gray-300);
+  border-radius: 2px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.manage-profiles-btn:hover {
+  color: var(--white);
+  border-color: var(--white);
+}
+
+/* Profile selection animation */
+@keyframes profileSelect {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+.profile-tile.selecting .profile-avatar-wrap {
+  animation: profileSelect 0.5s ease;
+  outline: 3px solid var(--red);
+}
+
+/* ---------- Billboard auto-rotation indicators ---------- */
+.billboard-indicators {
+  position: absolute;
+  bottom: 22%;
+  right: 4%;
+  display: flex;
+  gap: 6px;
+  z-index: 20;
+}
+.bill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  border: none;
+}
+.bill-dot.active {
+  background: var(--white);
+  transform: scale(1.3);
+}

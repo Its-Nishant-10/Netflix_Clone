@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <title>Who's Watching? — Netflix</title>
+   <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="profiles-page">
+
+   <a href="index.html" class="logo">NETFLIX</a>
+
+   <h1 class="profiles-heading">Who's watching?</h1>
+
+   <div class="profiles-grid" id="profilesGrid">
+
+      <!-- Profile 1 -->
+      <div class="profile-tile" data-name="Portfolio User" onclick="selectProfile(this)">
+         <div class="profile-avatar-wrap">
+            <div class="profile-avatar-initials" style="background: linear-gradient(135deg, #e50914, #b20710);">P</div>
+         </div>
+         <div class="profile-tile-name">Portfolio User</div>
+      </div>
+
+      <!-- Profile 2 -->
+      <div class="profile-tile" data-name="Kids" onclick="selectProfile(this)">
+         <div class="profile-avatar-wrap">
+            <div class="profile-avatar-initials" style="background: linear-gradient(135deg, #0071eb, #0057b8);">K</div>
+         </div>
+         <div class="profile-tile-name">Kids</div>
+      </div>
+
+      <!-- Profile 3 -->
+      <div class="profile-tile" data-name="Guest" onclick="selectProfile(this)">
+         <div class="profile-avatar-wrap">
+            <div class="profile-avatar-initials" style="background: linear-gradient(135deg, #46d369, #368c4e);">G</div>
+         </div>
+         <div class="profile-tile-name">Guest</div>
+      </div>
+
+      <!-- Add Profile -->
+      <div class="profile-tile profile-add-tile" onclick="alert('Add a profile — coming soon!')">
+         <div class="profile-avatar-wrap"
+            style="background:#333;display:flex;align-items:center;justify-content:center;">
+            <div class="profile-add-icon">
+               <svg width="36" height="36" viewBox="0 0 24 24" fill="white">
+                  <path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+               </svg>
+            </div>
+         </div>
+         <div class="profile-tile-name">Add Profile</div>
+      </div>
+
+   </div>
+
+   <button class="manage-profiles-btn" onclick="alert('Profile management coming soon!')">Manage Profiles</button>
+
+   <script>
+      function selectProfile(tile) {
+         // Animate selection
+         tile.classList.add('selecting');
+         const name = tile.dataset.name;
+         // Store selected profile
+         localStorage.setItem('nf_active_profile', name);
+         // Wait for animation then navigate
+         setTimeout(() => {
+            window.location.href = 'browse.html';
+         }, 600);
+      }
+   </script>
+</body>
+
+</html>
