@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix — Sign In</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="login-page">
+    <nav class="login-nav">
+        <a href="index.html" class="logo">NETFLIX</a>
+    </nav>
+    <main class="login-main">
+        <div class="login-card">
+            <h1>Sign In</h1>
+            <form id="loginForm" novalidate>
+                <div class="input-group">
+                    <input type="text" id="loginEmail" placeholder=" " autocomplete="username" required />
+                    <label for="loginEmail">Email or phone number</label>
+                    <div class="input-feedback" id="emailFeedback"></div>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password"
+                        required />
+                    <label for="loginPassword">Password</label>
+                    <button type="button" class="pwd-toggle" id="pwdToggle">SHOW</button>
+                    <div class="input-feedback" id="passwordFeedback"></div>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+            <div class="login-or">OR</div>
+            <button class="login-code-btn" type="button" onclick="alert('Sign-in with code coming soon!')">Use a sign-in
+                code</button>
+            <div class="login-help">
+                <label class="remember-label">
+                    <input type="checkbox" id="rememberMe" /> Remember me
+                </label>
+                <a href="#">Need help?</a>
+            </div>
+            <div class="login-signup">New to Netflix? <a href="index.html">Sign up now</a>.</div>
+            <div class="login-recaptcha">
+                This page is protected by Google reCAPTCHA to ensure you're not a bot. <a href="#">Learn more.</a>
+            </div>
+        </div>
+    </main>
+    <p class="login-footer-text">© 2025 Netflix Clone — Portfolio Project</p>
+    <script src="script.js"></script>
+</body>
+
+</html>
