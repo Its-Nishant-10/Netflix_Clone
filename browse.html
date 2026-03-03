@@ -43,7 +43,7 @@
             </button>
             <div class="nav-profile" id="navProfile">
                 <div style="display:flex;align-items:center;gap:6px;cursor:pointer;" id="profileToggle">
-                    <div class="nav-avatar">N</div>
+                    <div class="nav-avatar" id="navAvatarEl"><span id="profileName">P</span></div>
                     <span class="nav-caret"></span>
                 </div>
                 <div class="profile-dropdown" id="profileDropdown">
@@ -86,15 +86,15 @@
 <div class="billboard" style="background-image:url('https://image.tmdb.org/t/p/original/b0WmHGc8LHTdGCpceghAIsyYF3a.jpg');" id="billboard">
   <div class="billboard-gradient"></div>
   <div class="billboard-content">
-    <img class="billboard-logo-img" src="https://pngimg.com/uploads/witcher/witcher_PNG24.png" alt="The Witcher" onerror="this.style.display='none'; document.getElementById('billboardTitleText').style.display='block'" />
+    <img class="billboard-logo-img" id="billboardLogo" src="https://pngimg.com/uploads/witcher/witcher_PNG24.png" alt="The Witcher" onerror="this.style.display='none'; document.getElementById('billboardTitleText').style.display='block'" />
     <div class="billboard-title-text" id="billboardTitleText" style="display:none;">The Witcher</div>
     <div class="billboard-meta">
-      <span class="billboard-match">97% Match</span>
-      <span class="billboard-badge">2023</span>
-      <span class="billboard-badge">TV-MA</span>
-      <span class="billboard-badge">3 Seasons</span>
+      <span class="billboard-match" id="billboardMatch">97% Match</span>
+      <span class="billboard-badge" id="billboardBadge1">2023</span>
+      <span class="billboard-badge" id="billboardBadge2">TV-MA</span>
+      <span class="billboard-badge" id="billboardBadge3">3 Seasons</span>
     </div>
-    <p class="billboard-desc">
+    <p class="billboard-desc" id="billboardDesc">
       Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts.
     </p>
     <div class="billboard-btns">
@@ -108,6 +108,7 @@
       </button>
     </div>
   </div>
+  <div class="billboard-indicators" id="billboardIndicators"></div>
   <div class="billboard-age-rating">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     <span class="age-badge">18+</span>
@@ -117,6 +118,20 @@
 
 <!-- ===== ROWS CONTAINER ===== -->
 <div class="rows-container" id="rowsContainer">
+
+
+  <!-- Row: Continue Watching -->
+  <div class="content-row" id="continueWatchingRow">
+    <div class="row-header">
+      <h2 class="row-title">Continue Watching</h2>
+      <span class="row-see-all">See All &rsaquo;</span>
+    </div>
+    <div class="slider-wrapper">
+      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="row-slider" id="continueRow"></div>
+      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
 
   <!-- Row: Trending Now -->
   <div class="content-row">
@@ -348,6 +363,17 @@
 </div><!-- end rows-container -->
 
 
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-results-overlay" id="searchOverlay">
+  <p class="search-results-title" id="searchResultsLabel">Results for <span></span></p>
+  <div class="search-no-results" id="searchNoResults" style="display:none;">
+    <h2>Your search did not match any titles.</h2>
+    <p>Try different keywords or check your spelling.</p>
+  </div>
+  <div class="search-grid" id="searchGrid"></div>
+</div>
+
 <!-- ===== MOVIE MODAL ===== -->
 <div class="modal-overlay hidden" id="movieModal">
   <div class="modal-box" id="modalBox">
@@ -403,6 +429,17 @@
 <script src="script.js"></script>
 </body>
 </html>
+
+
+<!-- ===== SEARCH OVERLAY ===== -->
+<div class="search-results-overlay" id="searchOverlay">
+  <p class="search-results-title" id="searchResultsLabel">Results for <span></span></p>
+  <div class="search-no-results" id="searchNoResults" style="display:none;">
+    <h2>Your search did not match any titles.</h2>
+    <p>Try different keywords or check your spelling.</p>
+  </div>
+  <div class="search-grid" id="searchGrid"></div>
+</div>
 
 <!-- ===== MOVIE MODAL ===== -->
 <div class="modal-overlay hidden" id="movieModal">
