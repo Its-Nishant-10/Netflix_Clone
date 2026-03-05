@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Netflix — Sign In</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Netflix — Sign In (Portfolio Clone)</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -14,22 +15,24 @@
     </nav>
     <main class="login-main">
         <div class="login-card">
+            <div style="background-color: #e50914; color: white; padding: 10px; margin-bottom: 15px; border-radius: 4px; font-size: 14px; text-align: center;">
+                <strong>Notice:</strong> This is a portfolio project. Do not enter actual credentials here.
+            </div>
             <h1>Sign In</h1>
-            <form id="loginForm" novalidate>
+            <div id="loginForm" class="form-standin">
                 <div class="input-group">
                     <input type="text" id="loginEmail" placeholder=" " autocomplete="username" required />
                     <label for="loginEmail">Email or phone number</label>
                     <div class="input-feedback" id="emailFeedback"></div>
                 </div>
                 <div class="input-group">
-                    <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password"
-                        required />
+                    <input type="text" id="loginPassword" placeholder=" " autocomplete="off" />
                     <label for="loginPassword">Password</label>
                     <button type="button" class="pwd-toggle" id="pwdToggle">SHOW</button>
                     <div class="input-feedback" id="passwordFeedback"></div>
                 </div>
-                <button type="submit" class="login-btn">Sign In</button>
-            </form>
+                <button type="button" class="login-btn" onclick="alert('This is a demo! Login functionality is disabled for security reasons.')">Sign In</button>
+            </div>
             <div class="login-or">OR</div>
             <button class="login-code-btn" type="button" onclick="alert('Sign-in with code coming soon!')">Use a sign-in
                 code</button>
