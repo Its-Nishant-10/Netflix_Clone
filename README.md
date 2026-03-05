@@ -1,48 +1,54 @@
-# Netflix Clone
+# Notflux
 
-A responsive front-end clone of the Netflix user interface.
+A responsive front-end streaming UI inspired by Netflix — built entirely with HTML, CSS, and vanilla JavaScript.
 
-> **Note**: This is a **learning-based project** created for educational purposes. It is verified as a non-commercial exercise to understand web development concepts, responsive design, and CSS layout techniques.
+> **Note**: This is a **learning-based project** created for educational purposes. Non-commercial exercise to understand web development concepts, responsive design, and CSS layout techniques.
 
 ## 🚀 Features
 
-- **Landing Page**: Classic Netflix landing page with email input field.
-- **Login Page**: Styled login form.
-- **Browse Page**: 
-  - **Hero Billboard**: Features "The Witcher" with a high-quality backdrop and logo.
-  - **Content Rows**: Horizontally scrollable lists of movies (Trending, Top 10, New Releases).
-  - **Responsive Design**: Optimized for mobile devices (screens < 768px).
-- **Interactive Elements**: Hover effects on movie posters and navigation links.
+- **Landing Page**: Hero section with FAQ accordion and feature highlights.
+- **Login Page**: Custom sign-in form (uses `contenteditable` divs to block password managers).
+- **Browse Page**:
+  - **Hero Billboard**: Auto-rotating featured content with backdrop and metadata.
+  - **Content Rows**: Horizontally scrollable movie cards (Trending, Top 10, Notflux Originals, etc.).
+  - **Hover Cards**: Expanded preview card on movie hover with quick-action buttons.
+  - **Movie Modal**: Full detail modal with cast, genres, and similar titles.
+  - **Search Overlay**: Live search across all titles.
+  - **Responsive Design**: Optimised for mobile devices (screens < 768px).
+- **Profiles Page**: Profile selector screen with animated avatars.
 
 ## 📂 Project Structure
 
-- `index.html`: The main landing page.
-- `login.html`: The sign-in page.
-- `browse.html`: The main dashboard displaying movie content.
-- `n.css`: Main stylesheet containing all styles, including responsive media queries.
-- `script.js`: Basic JavaScript functionality (e.g., FAQ toggles).
-- `bg.jpg`: Background asset.
+| File            | Description                                        |
+| --------------- | -------------------------------------------------- |
+| `index.html`    | Landing page                                       |
+| `login.html`    | Sign-in page                                       |
+| `profiles.html` | Profile selection screen                           |
+| `browse.html`   | Main browse/dashboard page                         |
+| `style.css`     | All styles (variables, components, responsive)     |
+| `script.js`     | All JavaScript (TMDB API, UI logic, search, modal) |
+| `bg.jpg`        | Hero background image                              |
 
 ## 🛠️ Technologies Used
 
 - **HTML5**: Semantic structure and layout.
-- **CSS3**: Flexbox, Grid, custom properties, and Media Queries for responsiveness.
-- **JavaScript**: simple interactivity.
+- **CSS3**: Custom properties, Flexbox, Grid, animations, and media queries.
+- **JavaScript (ES6+)**: TMDB API integration, DOM manipulation, scroll effects.
 
 ## 📱 Responsive Design
 
-The `browse.html` page includes specific optimizations for mobile devices:
-- Simplified navigation menu.
-- Adjusted billboard sizing (height and font sizes).
-- Optimized touch-friendly movie rows.
+- Simplified navigation on mobile.
+- Adjusted billboard sizing and font scales.
+- Touch-friendly horizontally scrollable movie rows.
 
 ## 🔧 Setup
 
 1. Clone or download the repository.
-2. Open `index.html` in your web browser to start.
-3. Navigate to "Sign In" to see the login page, or directly open `browse.html` to see the main app view.
+2. Open `index.html` in your browser.
+3. Use any email + password to sign in (no real auth — it's a UI demo).
 
 ## 📝 Credits
 
-- **Assets**: Movie images provided via TMDB public URLs.
+- **Movie Data & Images**: [TMDB](https://www.themoviedb.org/) public API.
 - **Design Inspiration**: Netflix.
+- **Built by**: Nishant Nahar.
