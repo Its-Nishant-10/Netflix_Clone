@@ -1,498 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home — Netflix</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home — Netflix</title>
+  <link rel="stylesheet" href="style.css"/>
 </head>
 
-<body class="browse-body">
+<body class="browse-body" data-page="browse">
 
-    <!-- ===== NAVBAR ===== -->
-    <nav class="browse-nav" id="browseNav">
-        <div class="browse-nav-left">
-            <a href="index.html" class="logo browse-logo">NETFLIX</a>
-            <ul class="browse-nav-links">
-                <li><a href="#" class="active">Home</a></li>
-                <li><a href="#">TV Shows</a></li>
-                <li><a href="#">Movies</a></li>
-                <li><a href="#">New &amp; Popular</a></li>
-                <li><a href="#">My List</a></li>
-                <li><a href="#">Browse by Languages</a></li>
-            </ul>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="browse-nav" id="browseNav">
+    <div class="browse-nav-left">
+      <a href="index.html" class="logo browse-logo">NETFLIX</a>
+      <ul class="browse-nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">TV Shows</a></li>
+        <li><a href="#">Movies</a></li>
+        <li><a href="#">New &amp; Popular</a></li>
+        <li><a href="#">My List</a></li>
+        <li><a href="#">Browse by Languages</a></li>
+      </ul>
+    </div>
+    <div class="browse-nav-right">
+      <!-- Search -->
+      <div class="nav-search" id="navSearch">
+        <button class="nav-search-btn" id="searchToggle" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+            <path d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+        <input type="text" class="nav-search-input" id="searchInput" placeholder="Titles, people, genres" autocomplete="off"/>
+      </div>
+
+      <span style="font-size:.8rem;font-weight:700;cursor:pointer;color:#e5e5e5;">KIDS</span>
+
+      <!-- Bell -->
+      <button class="nav-bell" aria-label="Notifications">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2a7 7 0 0 1 7 7c0 3.87 1.5 5.5 2.5 6.5H2.5C3.5 14.5 5 12.87 5 9a7 7 0 0 1 7-7zm0 20a2 2 0 0 1-2-2h4a2 2 0 0 1-2 2z"/>
+        </svg>
+        <span class="bell-dot"></span>
+      </button>
+
+      <!-- Profile -->
+      <div class="nav-profile" id="navProfile">
+        <div class="nav-profile-toggle" id="profileToggle">
+          <div class="nav-avatar" id="navAvatarEl">
+            <span id="profileInitial">N</span>
+          </div>
+          <span class="nav-caret"></span>
         </div>
-        <div class="browse-nav-right">
-            <div class="nav-search" id="navSearch">
-                <button class="nav-search-btn" id="searchToggle" aria-label="Search">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-                        <path
-                            d="M11 2a9 9 0 1 1 0 18A9 9 0 0 1 11 2zm0 2a7 7 0 1 0 0 14A7 7 0 0 0 11 4zm7.07 12.486 2.122 2.121-1.414 1.415-2.122-2.122A8.963 8.963 0 0 0 18 11h2a10.94 10.94 0 0 1-1.93 6.486z" />
-                    </svg>
-                </button>
-                <input type="text" class="nav-search-input" id="searchInput" placeholder="Titles, people, genres" />
-            </div>
-            <span style="font-size:0.8rem;font-weight:700;cursor:pointer;color:#e5e5e5;">KIDS</span>
-            <button class="nav-bell" aria-label="Notifications">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-                    <path
-                        d="M12 2a7 7 0 0 1 7 7c0 3.87 1.5 5.5 2.5 6.5H2.5C3.5 14.5 5 12.87 5 9a7 7 0 0 1 7-7zm0 20a2 2 0 0 1-2-2h4a2 2 0 0 1-2 2z" />
-                </svg>
-                <span class="bell-dot"></span>
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="profile-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+            <span id="profileDropdownName">My Account</span>
+          </div>
+          <div class="profile-dropdown-divider"></div>
+          <div class="profile-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+            </svg>
+            <span>My List</span>
+          </div>
+          <div class="profile-dropdown-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <span>Account</span>
+          </div>
+          <div class="profile-dropdown-divider"></div>
+          <div class="profile-dropdown-item signout" id="signOutBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 13v-2H7V8l-5 4 5 4v-3z"/>
+              <path d="M20 3h-9c-1.1 0-2 .9-2 2v4h2V5h9v14h-9v-4H9v4c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/>
+            </svg>
+            <span>Sign out of Netflix</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== BILLBOARD ===== -->
+  <div class="billboard" id="billboard">
+    <div class="billboard-gradient"></div>
+    <div class="billboard-content">
+      <div class="billboard-title-text" id="billboardTitle">Loading…</div>
+      <div class="billboard-meta">
+        <span class="billboard-match" id="billboardMatch">97% Match</span>
+        <span class="billboard-badge" id="billboardBadge1">2023</span>
+        <span class="billboard-badge" id="billboardBadge2">U/A 16+</span>
+        <span class="billboard-badge" id="billboardBadge3">TV Series</span>
+      </div>
+      <p class="billboard-desc" id="billboardDesc"></p>
+      <div class="billboard-btns">
+        <button class="btn btn-white">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+          Play
+        </button>
+        <button class="btn btn-ghost" id="billboardMoreInfo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          More Info
+        </button>
+      </div>
+    </div>
+    <div class="billboard-age">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>18+</span>
+    </div>
+    <div class="billboard-indicators" id="billboardIndicators"></div>
+  </div>
+
+  <!-- ===== ROWS (generated by JS) ===== -->
+  <div class="rows-container" id="rowsContainer"></div>
+
+  <!-- ===== SEARCH OVERLAY ===== -->
+  <div class="search-results-overlay" id="searchOverlay">
+    <p class="search-results-title" id="searchResultsLabel">Results for <span></span></p>
+    <div class="search-no-results" id="searchNoResults" style="display:none">
+      <h2>Your search did not match any titles.</h2>
+      <p>Try different keywords or check your spelling.</p>
+    </div>
+    <div class="search-grid" id="searchGrid"></div>
+  </div>
+
+  <!-- ===== MOVIE MODAL ===== -->
+  <div class="modal-overlay hidden" id="movieModal">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-hero">
+        <img id="modalHeroImg" src="" alt=""/>
+        <div class="modal-hero-gradient"></div>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+        <div class="modal-hero-info">
+          <div class="modal-hero-title" id="modalTitle">Title</div>
+          <div class="modal-hero-btns">
+            <button class="btn btn-white">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
+              Play
             </button>
-            <div class="nav-profile" id="navProfile">
-                <div style="display:flex;align-items:center;gap:6px;cursor:pointer;" id="profileToggle">
-                    <div class="nav-avatar" id="navAvatarEl"><span id="profileName">P</span></div>
-                    <span class="nav-caret"></span>
-                </div>
-                <div class="profile-dropdown" id="profileDropdown">
-                    <div class="profile-dropdown-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z" />
-                        </svg>
-                        <span>Portfolio User</span>
-                    </div>
-                    <div class="profile-dropdown-divider"></div>
-                    <div class="profile-dropdown-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
-                        </svg>
-                        <span>My List</span>
-                    </div>
-                    <div class="profile-dropdown-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.47.47 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
-                        </svg>
-                        <span>Account</span>
-                    </div>
-                    <div class="profile-dropdown-divider"></div>
-                    <div class="profile-dropdown-item" onclick="window.location.href='login.html'">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M16 13v-2H7V8l-5 4 5 4v-3z" />
-                            <path
-                                d="M20 3h-9c-1.1 0-2 .9-2 2v4h2V5h9v14h-9v-4H9v4c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
-                        </svg>
-                        <span>Sign out of Netflix</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </nav>
-<!-- ===== BILLBOARD ===== -->
-<div class="billboard" style="background-image:url('https://image.tmdb.org/t/p/original/b0WmHGc8LHTdGCpceghAIsyYF3a.jpg');" id="billboard">
-  <div class="billboard-gradient"></div>
-  <div class="billboard-content">
-    <img class="billboard-logo-img" id="billboardLogo" src="https://pngimg.com/uploads/witcher/witcher_PNG24.png" alt="The Witcher" onerror="this.style.display='none'; document.getElementById('billboardTitleText').style.display='block'" />
-    <div class="billboard-title-text" id="billboardTitleText" style="display:none;">The Witcher</div>
-    <div class="billboard-meta">
-      <span class="billboard-match" id="billboardMatch">97% Match</span>
-      <span class="billboard-badge" id="billboardBadge1">2023</span>
-      <span class="billboard-badge" id="billboardBadge2">TV-MA</span>
-      <span class="billboard-badge" id="billboardBadge3">3 Seasons</span>
-    </div>
-    <p class="billboard-desc" id="billboardDesc">
-      Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts.
-    </p>
-    <div class="billboard-btns">
-      <button class="btn btn-white">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>
-        Play
-      </button>
-      <button class="btn btn-ghost" id="billboardMoreInfo" data-movie="0">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-        More Info
-      </button>
-    </div>
-  </div>
-  <div class="billboard-indicators" id="billboardIndicators"></div>
-  <div class="billboard-age-rating">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-    <span class="age-badge">18+</span>
-  </div>
-</div>
-
-
-<!-- ===== ROWS CONTAINER ===== -->
-<div class="rows-container" id="rowsContainer">
-
-
-  <!-- Row: Continue Watching -->
-  <div class="content-row" id="continueWatchingRow">
-    <div class="row-header">
-      <h2 class="row-title">Continue Watching</h2>
-      <span class="row-see-all">See All &rsaquo;</span>
-    </div>
-    <div class="slider-wrapper">
-      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="row-slider" id="continueRow"></div>
-      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-
-  <!-- Row: Trending Now -->
-  <div class="content-row">
-    <div class="row-header">
-      <h2 class="row-title">Trending Now</h2>
-      <span class="row-see-all">Explore All &rsaquo;</span>
-    </div>
-    <div class="slider-wrapper">
-      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="row-slider" id="row0">
-        <div class="movie-card large" data-movie="1">
-          <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="The Shawshank Redemption" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg" alt="Preview"/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play" title="Play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" title="Add to My List" data-id="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-like" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-                <button class="hc-btn hc-info" title="More Info" data-movie="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">98% Match</span><span class="hm-rating">U/A 13+</span><span>2h 22m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Drama</span><span class="hover-genre-tag">Crime</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card large" data-movie="2">
-          <img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="The Godfather" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="Preview"/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="2"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="2"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">96% Match</span><span class="hm-rating">U/A 16+</span><span>2h 55m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Crime</span><span class="hover-genre-tag">Drama</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card large" data-movie="3">
-          <img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg" alt="Lord of the Rings" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg" alt="Preview"/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="3"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="3"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">94% Match</span><span class="hm-rating">U/A 13+</span><span>3h 28m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Fantasy</span><span class="hover-genre-tag">Adventure</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card large" data-movie="4">
-          <img src="https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg" alt="Inception" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg" alt="Preview"/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="4"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="4"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">97% Match</span><span class="hm-rating">U/A 13+</span><span>2h 28m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Sci-Fi</span><span class="hover-genre-tag">Thriller</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card large" data-movie="5">
-          <img src="https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg" alt="12 Angry Men" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg" alt="Preview"/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="5"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">95% Match</span><span class="hm-rating">U</span><span>1h 36m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Drama</span><span class="hover-genre-tag">Crime</span></div>
-            </div>
+            <button class="btn btn-ghost" id="modalAddBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              My List
+            </button>
+            <button class="btn btn-ghost">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+            </button>
           </div>
         </div>
       </div>
-      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-
-
-  <!-- Row: Top 10 in India -->
-  <div class="content-row">
-    <div class="row-header">
-      <h2 class="row-title">Top 10 in India Today</h2>
-      <span class="row-see-all top10-badge">TOP 10</span>
-    </div>
-    <div class="slider-wrapper">
-      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="row-slider" id="row1">
-        <div class="movie-card" data-movie="6" style="padding-left:30px;">
-          <span class="top10-num">1</span>
-          <img src="https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt="Pulp Fiction" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg" alt=""/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="6"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="6"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">95% Match</span><span class="hm-rating">A</span><span>2h 34m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Crime</span><span class="hover-genre-tag">Thriller</span></div>
-            </div>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-info-row"><strong>Director: </strong><span id="modalDirector"></span></div>
+            <div class="modal-info-row"><strong>Year: </strong><span id="modalYear"></span></div>
+            <div class="modal-info-row"><strong>Rating: </strong><span id="modalRating"></span></div>
+          </div>
+          <div>
+            <div class="modal-aside-label">Cast</div>
+            <div class="modal-tag-list" id="modalCast"></div>
+            <br/>
+            <div class="modal-aside-label">Genres</div>
+            <div class="modal-tag-list" id="modalGenres"></div>
           </div>
         </div>
-        <div class="movie-card" data-movie="7" style="padding-left:30px;">
-          <span class="top10-num">2</span>
-          <img src="https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg" alt="Fight Club" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg" alt=""/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="7"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="7"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">92% Match</span><span class="hm-rating">A</span><span>2h 19m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Drama</span><span class="hover-genre-tag">Thriller</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card" data-movie="8" style="padding-left:30px;">
-          <span class="top10-num">3</span>
-          <img src="https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg" alt="The Last of Us" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg" alt=""/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="8"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="8"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">99% Match</span><span class="hm-rating">A</span><span>TV Series</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Horror</span><span class="hover-genre-tag">Action</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card" data-movie="9" style="padding-left:30px;">
-          <span class="top10-num">4</span>
-          <img src="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" alt="Avatar" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg" alt=""/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="9"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="9"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">88% Match</span><span class="hm-rating">U/A</span><span>2h 42m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Sci-Fi</span><span class="hover-genre-tag">Action</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="movie-card" data-movie="10" style="padding-left:30px;">
-          <span class="top10-num">5</span>
-          <img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt="Avengers: Infinity War" loading="lazy" />
-          <div class="hover-card">
-            <div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg" alt=""/></div>
-            <div class="hover-body">
-              <div class="hover-actions">
-                <button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-                <button class="hc-btn hc-add" data-id="10"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-                <button class="hc-btn hc-info" data-movie="10"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-              </div>
-              <div class="hover-meta"><span class="hm-match">91% Match</span><span class="hm-rating">U/A 13+</span><span>2h 29m</span></div>
-              <div class="hover-genres"><span class="hover-genre-tag">Action</span><span class="hover-genre-tag">Superhero</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-
-  <!-- Row: Netflix Originals -->
-  <div class="content-row">
-    <div class="row-header">
-      <h2 class="row-title" style="color:#e50914;">Netflix Originals</h2>
-      <span class="row-see-all">Explore All &rsaquo;</span>
-    </div>
-    <div class="slider-wrapper">
-      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="row-slider" id="row2">
-        <div class="movie-card large" data-movie="11"><img src="https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" alt="Stranger Things" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="11"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="11"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">96% Match</span><span class="hm-rating">U/A 16+</span></div><div class="hover-genres"><span class="hover-genre-tag">Sci-Fi</span><span class="hover-genre-tag">Horror</span><span class="hover-genre-tag">Drama</span></div></div></div></div>
-        <div class="movie-card large" data-movie="12"><img src="https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg" alt="Wednesday" loading="lazy" onerror="this.src='https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg'"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg" alt="" onerror="this.src='https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg'"/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="12"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="12"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">94% Match</span><span class="hm-rating">U/A 16+</span></div><div class="hover-genres"><span class="hover-genre-tag">Mystery</span><span class="hover-genre-tag">Comedy</span></div></div></div></div>
-        <div class="movie-card large" data-movie="13"><img src="https://image.tmdb.org/t/p/w500/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg" alt="Money Heist" loading="lazy" onerror="this.src='https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg'"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg" alt="" onerror="this.src='https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg'"/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="13"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="13"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">97% Match</span><span class="hm-rating">A</span></div><div class="hover-genres"><span class="hover-genre-tag">Crime</span><span class="hover-genre-tag">Drama</span></div></div></div></div>
-        <div class="movie-card large" data-movie="14"><img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt="Avengers Endgame" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="14"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="14"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">93% Match</span><span class="hm-rating">U/A 13+</span></div><div class="hover-genres"><span class="hover-genre-tag">Action</span><span class="hover-genre-tag">Superhero</span></div></div></div></div>
-        <div class="movie-card large" data-movie="15"><img src="https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg" alt="Spider-Man" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="15"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="15"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">90% Match</span><span class="hm-rating">U/A 13+</span></div><div class="hover-genres"><span class="hover-genre-tag">Action</span><span class="hover-genre-tag">Superhero</span></div></div></div></div>
-      </div>
-      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-
-  <!-- Row: New Releases -->
-  <div class="content-row">
-    <div class="row-header">
-      <h2 class="row-title">New Releases</h2>
-      <span class="row-see-all">Explore All &rsaquo;</span>
-    </div>
-    <div class="slider-wrapper">
-      <button class="slider-arrow left" aria-label="Scroll left"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="row-slider" id="row3">
-        <div class="movie-card" data-movie="16"><img src="https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg" alt="Star Wars" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="16"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="16"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">86% Match</span><span class="hm-rating">U</span><span>2h 5m</span></div><div class="hover-genres"><span class="hover-genre-tag">Sci-Fi</span><span class="hover-genre-tag">Fantasy</span></div></div></div></div>
-        <div class="movie-card" data-movie="17"><img src="https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" alt="The Batman" loading="lazy" onerror="this.src='https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg'"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg" alt="" onerror="this.src='https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg'"/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="17"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="17"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">88% Match</span><span class="hm-rating">U/A 13+</span><span>2h 56m</span></div><div class="hover-genres"><span class="hover-genre-tag">Action</span><span class="hover-genre-tag">Crime</span></div></div></div></div>
-        <div class="movie-card" data-movie="18"><img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" alt="Joker" loading="lazy" onerror="this.src='https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg'"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg" alt="" onerror="this.src='https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg'"/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="18"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="18"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">92% Match</span><span class="hm-rating">A</span><span>2h 2m</span></div><div class="hover-genres"><span class="hover-genre-tag">Crime</span><span class="hover-genre-tag">Drama</span><span class="hover-genre-tag">Thriller</span></div></div></div></div>
-        <div class="movie-card" data-movie="19"><img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg" alt="Interstellar" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="19"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="19"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">95% Match</span><span class="hm-rating">U</span><span>2h 49m</span></div><div class="hover-genres"><span class="hover-genre-tag">Sci-Fi</span><span class="hover-genre-tag">Adventure</span></div></div></div></div>
-        <div class="movie-card" data-movie="20"><img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt="The Dark Knight" loading="lazy"/><div class="hover-card"><div class="hover-preview"><img src="https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg" alt=""/></div><div class="hover-body"><div class="hover-actions"><button class="hc-btn hc-play"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button><button class="hc-btn hc-add" data-id="20"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button><button class="hc-btn hc-info" data-movie="20"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button></div><div class="hover-meta"><span class="hm-match">98% Match</span><span class="hm-rating">U/A 13+</span><span>2h 32m</span></div><div class="hover-genres"><span class="hover-genre-tag">Action</span><span class="hover-genre-tag">Crime</span></div></div></div></div>
-      </div>
-      <button class="slider-arrow right" aria-label="Scroll right"><svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
-    </div>
-  </div>
-
-</div><!-- end rows-container -->
-
-
-
-<!-- ===== SEARCH OVERLAY ===== -->
-<div class="search-results-overlay" id="searchOverlay">
-  <p class="search-results-title" id="searchResultsLabel">Results for <span></span></p>
-  <div class="search-no-results" id="searchNoResults" style="display:none;">
-    <h2>Your search did not match any titles.</h2>
-    <p>Try different keywords or check your spelling.</p>
-  </div>
-  <div class="search-grid" id="searchGrid"></div>
-</div>
-
-<!-- ===== MOVIE MODAL ===== -->
-<div class="modal-overlay hidden" id="movieModal">
-  <div class="modal-box" id="modalBox">
-    <div class="modal-hero">
-      <img id="modalHeroImg" src="" alt="" />
-      <div class="modal-hero-gradient"></div>
-      <button class="modal-close" id="modalClose" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-      <div class="modal-hero-info">
-        <div class="modal-hero-title" id="modalTitle">Title</div>
-        <div class="modal-hero-btns">
-          <button class="btn btn-white"><svg width="20" height="20" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg> Play</button>
-          <button class="btn btn-ghost" id="modalAddBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> My List</button>
-          <button class="btn btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
+        <div class="modal-similar-section">
+          <div class="modal-similar-title">More Like This</div>
+          <div class="modal-similar-grid" id="modalSimilar"></div>
         </div>
       </div>
     </div>
-    <div class="modal-body">
-      <div class="modal-grid">
-        <div>
-          <p class="modal-desc" id="modalDesc">Description goes here.</p>
-          <div class="modal-info-row"><strong>Director:</strong> <span id="modalDirector"></span></div>
-          <div class="modal-info-row"><strong>Year:</strong> <span id="modalYear"></span></div>
-          <div class="modal-info-row"><strong>Rating:</strong> <span id="modalRating"></span></div>
-        </div>
-        <div>
-          <div class="modal-aside-label">Cast</div>
-          <div class="modal-tag-list" id="modalCast"></div>
-          <div class="modal-aside-label">Genres</div>
-          <div class="modal-tag-list" id="modalGenres"></div>
-        </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="browse-footer">
+    <div class="browse-footer-links">
+      <div>
+        <a href="#">Audio Description</a>
+        <a href="#">Investor Relations</a>
+        <a href="#">Legal Notices</a>
       </div>
-      <div class="modal-similar-section">
-        <div class="modal-similar-title">More Like This</div>
-        <div class="modal-similar-grid" id="modalSimilar"></div>
+      <div>
+        <a href="#">Help Centre</a>
+        <a href="#">Jobs</a>
+        <a href="#">Cookie Preferences</a>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== BROWSE FOOTER ===== -->
-<footer class="browse-footer">
-  <div class="browse-footer-links">
-    <div><a href="#">Audio Description</a><a href="#">Investor Relations</a><a href="#">Legal Notices</a></div>
-    <div><a href="#">Help Centre</a><a href="#">Jobs</a><a href="#">Cookie Preferences</a></div>
-    <div><a href="#">Gift Cards</a><a href="#">Terms of Use</a><a href="#">Corporate Information</a></div>
-    <div><a href="#">Media Centre</a><a href="#">Privacy</a><a href="#">Contact Us</a></div>
-  </div>
-  <p>&copy; 2025 Netflix Clone — Portfolio Project</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
-
-
-<!-- ===== SEARCH OVERLAY ===== -->
-<div class="search-results-overlay" id="searchOverlay">
-  <p class="search-results-title" id="searchResultsLabel">Results for <span></span></p>
-  <div class="search-no-results" id="searchNoResults" style="display:none;">
-    <h2>Your search did not match any titles.</h2>
-    <p>Try different keywords or check your spelling.</p>
-  </div>
-  <div class="search-grid" id="searchGrid"></div>
-</div>
-
-<!-- ===== MOVIE MODAL ===== -->
-<div class="modal-overlay hidden" id="movieModal">
-  <div class="modal-box" id="modalBox">
-    <div class="modal-hero">
-      <img id="modalHeroImg" src="" alt="" />
-      <div class="modal-hero-gradient"></div>
-      <button class="modal-close" id="modalClose" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-      </button>
-      <div class="modal-hero-info">
-        <div class="modal-hero-title" id="modalTitle">Title</div>
-        <div class="modal-hero-btns">
-          <button class="btn btn-white"><svg width="20" height="20" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg> Play</button>
-          <button class="btn btn-ghost" id="modalAddBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> My List</button>
-          <button class="btn btn-ghost"><svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-        </div>
+      <div>
+        <a href="#">Gift Cards</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Corporate Information</a>
+      </div>
+      <div>
+        <a href="#">Media Centre</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact Us</a>
       </div>
     </div>
-    <div class="modal-body">
-      <div class="modal-grid">
-        <div>
-          <p class="modal-desc" id="modalDesc">Description goes here.</p>
-          <div class="modal-info-row"><strong>Director:</strong> <span id="modalDirector"></span></div>
-          <div class="modal-info-row"><strong>Year:</strong> <span id="modalYear"></span></div>
-          <div class="modal-info-row"><strong>Rating:</strong> <span id="modalRating"></span></div>
-        </div>
-        <div>
-          <div class="modal-aside-label">Cast</div>
-          <div class="modal-tag-list" id="modalCast"></div>
-          <div class="modal-aside-label">Genres</div>
-          <div class="modal-tag-list" id="modalGenres"></div>
-        </div>
-      </div>
-      <div class="modal-similar-section">
-        <div class="modal-similar-title">More Like This</div>
-        <div class="modal-similar-grid" id="modalSimilar"></div>
-      </div>
-    </div>
-  </div>
-</div>
+    <p>&copy; 2025 Netflix Clone by Nishant Nahar</p>
+  </footer>
 
-<!-- ===== BROWSE FOOTER ===== -->
-<footer class="browse-footer">
-  <div class="browse-footer-links">
-    <div><a href="#">Audio Description</a><a href="#">Investor Relations</a><a href="#">Legal Notices</a></div>
-    <div><a href="#">Help Centre</a><a href="#">Jobs</a><a href="#">Cookie Preferences</a></div>
-    <div><a href="#">Gift Cards</a><a href="#">Terms of Use</a><a href="#">Corporate Information</a></div>
-    <div><a href="#">Media Centre</a><a href="#">Privacy</a><a href="#">Contact Us</a></div>
-  </div>
-  <p>&copy; 2025 Netflix Clone &mdash; Portfolio Project</p>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

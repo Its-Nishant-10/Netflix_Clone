@@ -1,166 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="description" content="This is a portfolio/educational clone of Netflix Sign In page. Not affiliated with or endorsed by Netflix. Built for learning purposes only." />
-    <title>Netflix UI Clone — Portfolio Project by Nishant Nahar</title>
-    <link rel="stylesheet" href="style.css" />
-    <style>
-        /* ===== DEMO BANNER ===== */
-        .demo-banner {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: #1a1a2e;
-            border-bottom: 3px solid #e50914;
-            color: #fff;
-            text-align: center;
-            padding: 10px 20px;
-            font-family: 'Helvetica Neue', sans-serif;
-            font-size: 14px;
-            z-index: 99999;
-            line-height: 1.5;
-        }
-        .demo-banner strong { color: #ff6b6b; }
-        .demo-banner a { color: #7ec8e3; text-decoration: underline; }
-        body { padding-top: 55px; }
-
-        /* ===== DEMO OVERLAY on FORM ===== */
-        .demo-form-overlay {
-            background: rgba(0,0,0,0.85);
-            border: 2px dashed #e50914;
-            border-radius: 8px;
-            padding: 24px;
-            text-align: center;
-            font-family: 'Helvetica Neue', sans-serif;
-            color: #fff;
-            margin-bottom: 16px;
-        }
-        .demo-form-overlay .demo-icon {
-            font-size: 2.5rem;
-            margin-bottom: 12px;
-            display: block;
-        }
-        .demo-form-overlay h2 {
-            color: #e50914;
-            font-size: 1.2rem;
-            margin: 0 0 8px;
-        }
-        .demo-form-overlay p {
-            font-size: 0.88rem;
-            color: #ccc;
-            margin: 0 0 16px;
-            line-height: 1.5;
-        }
-        .demo-form-overlay .portfolio-link {
-            display: inline-block;
-            background: #e50914;
-            color: #fff;
-            padding: 10px 22px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.9rem;
-            transition: background 0.2s;
-        }
-        .demo-form-overlay .portfolio-link:hover { background: #b20610; }
-
-        /* Visual-only (non-functional) input mockup */
-        .mock-input-group {
-            position: relative;
-            margin: 14px 0;
-            text-align: left;
-        }
-        .mock-input {
-            width: 100%;
-            padding: 16px 16px 6px;
-            background: rgba(255,255,255,0.1);
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 4px;
-            color: #aaa;
-            font-size: 0.9rem;
-            box-sizing: border-box;
-            cursor: not-allowed;
-            pointer-events: none;
-            font-style: italic;
-        }
-        .mock-label {
-            position: absolute;
-            top: 5px;
-            left: 14px;
-            font-size: 0.72rem;
-            color: #aaa;
-        }
-        .mock-btn {
-            width: 100%;
-            padding: 14px;
-            background: rgba(229,9,20,0.25);
-            border: 2px dashed #e50914;
-            border-radius: 4px;
-            color: #888;
-            font-size: 1rem;
-            cursor: not-allowed;
-            margin-top: 16px;
-            font-style: italic;
-        }
-    </style>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In — Netflix</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Fake input fields — contenteditable divs.
+       Password managers (Bitwarden, LastPass, Chrome, 1Password)
+       ONLY inject into <input> and <textarea>.
+       They completely ignore contenteditable elements. */
+    .fake-field-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .fake-field {
+      width: 100%;
+      min-height: 52px;
+      padding: 14px 16px;
+      background: rgba(50,50,50,.9);
+      border: 1.5px solid #555;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      box-sizing: border-box;
+      cursor: text;
+      transition: border-color .3s;
+      line-height: 1.4;
+      /* Prevent any browser from treating it specially */
+      -webkit-user-modify: read-write-plaintext-only;
+      word-break: break-all;
+    }
+    .fake-field:focus { border-color: #b3b3b3; }
+    /* Password field — mask characters */
+    .fake-field.masked { -webkit-text-security: disc; text-security: disc; }
+    /* Placeholder text */
+    .fake-placeholder {
+      position: absolute;
+      top: 50%; left: 16px;
+      transform: translateY(-50%);
+      color: #808080;
+      font-size: 1rem;
+      pointer-events: none;
+      transition: opacity .15s;
+      font-family: inherit;
+    }
+    .fake-field:not(:empty) + .fake-placeholder,
+    .fake-field:focus + .fake-placeholder { opacity: 0; }
+  </style>
 </head>
 
-<body class="login-page">
-    <!-- ⚠️ PERMANENT DEMO BANNER — clearly identifies this as a non-functional clone -->
-    <div class="demo-banner" role="banner">
-        ⚠️ <strong>PORTFOLIO PROJECT — NOT REAL NETFLIX.</strong>
-        This page is a <strong>front-end UI clone</strong> built for educational purposes by
-        <a href="https://its-nishant-10.github.io/portfolio_website/" target="_blank" rel="noopener">Nishant Nahar</a>.
-        No login functionality exists. Do not enter real credentials.
-    </div>
+<body class="login-page" data-page="login">
 
-    <nav class="login-nav">
-        <a href="index.html" class="logo">NETFLIX</a>
-    </nav>
+  <nav class="login-nav">
+    <a href="index.html" class="logo">NETFLIX</a>
+  </nav>
 
-    <main class="login-main">
-        <div class="login-card">
-            <!-- DEMO NOTICE — replaces the real form -->
-            <div class="demo-form-overlay">
-                <span class="demo-icon">🎓</span>
-                <h2>This is a UI Demo — No Login Here</h2>
-                <p>
-                    This Sign In page is a <strong>non-functional front-end clone</strong> built to practise
-                    UI layout and CSS skills. There is <strong>no backend, no data collection, and no
-                    authentication</strong>. Nothing you type here is stored or transmitted anywhere.
-                </p>
-                <a href="https://its-nishant-10.github.io/portfolio_website/" class="portfolio-link" target="_blank" rel="noopener">
-                    View My Portfolio ↗
-                </a>
-            </div>
+  <main class="login-main">
+    <div class="login-card">
+      <h1>Sign In</h1>
 
-            <!-- VISUAL-ONLY mockup of input fields (non-interactive, purely decorative) -->
-            <div aria-hidden="true">
-                <div class="mock-input-group">
-                    <span class="mock-label">Email or phone number (display only)</span>
-                    <div class="mock-input">[ visual mockup — not a real input ]</div>
-                </div>
-                <div class="mock-input-group">
-                    <span class="mock-label">Password (display only)</span>
-                    <div class="mock-input">[ visual mockup — not a real input ]</div>
-                </div>
-                <div class="mock-btn" aria-hidden="true">Sign In (disabled — demo only)</div>
-            </div>
+      <!-- NO <form>, NO <input> — completely invisible to password managers -->
+      <div id="loginBox">
+        <div class="fake-field-wrap">
+          <div
+            class="fake-field"
+            id="fakeEmail"
+            contenteditable="true"
+            spellcheck="false"
+            role="textbox"
+            aria-label="Email or phone number"
+          ></div>
+          <span class="fake-placeholder">Email or phone number</span>
         </div>
-    </main>
 
-    <p class="login-footer-text">
-        © 2025 Netflix Clone — Educational UI Portfolio Project by
-        <a href="https://its-nishant-10.github.io/portfolio_website/" style="color:#aaa;" target="_blank" rel="noopener">Nishant Nahar</a>.
-        Not affiliated with Netflix, Inc.
-    </p>
+        <div class="fake-field-wrap">
+          <div
+            class="fake-field masked"
+            id="fakePassword"
+            contenteditable="true"
+            spellcheck="false"
+            role="textbox"
+            aria-label="Password"
+          ></div>
+          <span class="fake-placeholder">Password</span>
+        </div>
 
-    <script src="script.js"></script>
+        <button class="signin-btn" id="fakeSignIn">Sign In</button>
+      </div>
+
+      <p class="login-alt">
+        New to Netflix? <a href="index.html">Sign up now.</a>
+      </p>
+    </div>
+  </main>
+
+  <p class="login-footer-text">
+    &copy; 2025 Netflix Clone by Nishant Nahar. Not affiliated with Netflix, Inc.
+  </p>
+
+  <script src="script.js"></script>
+  <script>
+    // Sign In button — just navigates (showpiece only, no real auth)
+    document.getElementById('fakeSignIn').addEventListener('click', function () {
+      var email = document.getElementById('fakeEmail').textContent.trim();
+      var pass  = document.getElementById('fakePassword').textContent.trim();
+      if (!email || !pass) {
+        // Shake the card lightly if fields are empty
+        var card = document.querySelector('.login-card');
+        card.style.transition = 'transform .1s';
+        card.style.transform = 'translateX(6px)';
+        setTimeout(function() { card.style.transform = 'translateX(-6px)'; }, 100);
+        setTimeout(function() { card.style.transform = 'translateX(0)'; }, 200);
+        return;
+      }
+      window.location.href = 'profiles.html';
+    });
+
+    // Also allow pressing Enter inside either field
+    ['fakeEmail','fakePassword'].forEach(function(id) {
+      document.getElementById(id).addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('fakeSignIn').click();
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>

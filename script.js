@@ -1,648 +1,669 @@
-/**
- * Netflix Clone - Premium Portfolio JavaScript
- * Features: FAQ, Login validation, Browse nav, Row scrolling,
- *           Hover cards, Movie modal, My List (localStorage),
- *           Search overlay, Toast notifications, Back-to-top,
- *           Billboard auto-rotation, Continue Watching row,
- *           Profile persistence, Keyboard shortcuts
- */
-
 /* ============================================================
-   DATA - Movie database
+   NETFLIX CLONE — script.js (Full Rewrite)
+   Central data + all page logic
    ============================================================ */
-const MOVIES = {
-    0: {
-        title: 'The Witcher', year: '2019–2023', rating: '97% Match · TV-MA',
-        img: 'https://image.tmdb.org/t/p/original/b0WmHGc8LHTdGCpceghAIsyYF3a.jpg',
-        poster: 'https://image.tmdb.org/t/p/w500/7VS3sRdkFt9F3sHeMUqR7MgEnRz.jpg',
-        desc: 'Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts.',
-        director: 'Lauren Schmidt Hissrich', cast: 'Henry Cavill, Freya Allan, Anya Chalotra, Joey Batey',
-        genres: 'Fantasy · Action · Drama',
-        similar: [
-            { title: 'Stranger Things', img: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg' },
-            { title: 'The Lord of the Rings', img: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' },
-            { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' },
-        ]
-    },
-    1: {
-        title: 'The Shawshank Redemption', year: '1994', rating: '98% Match · U/A 13+',
-        img: 'https://image.tmdb.org/t/p/w780/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg',
-        poster: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg',
-        desc: 'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
-        director: 'Frank Darabont', cast: 'Tim Robbins, Morgan Freeman, Bob Gunton, William Sadler',
-        genres: 'Drama · Crime',
-        similar: [
-            { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' },
-            { title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' },
-            { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' },
-        ]
-    },
-    2: {
-        title: 'The Godfather', year: '1972', rating: '96% Match · U/A 16+',
-        img: 'https://image.tmdb.org/t/p/w780/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
-        poster: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
-        desc: 'The aging patriarch of an organized crime dynasty transfers control to his reluctant son.',
-        director: 'Francis Ford Coppola', cast: 'Marlon Brando, Al Pacino, James Caan, Diane Keaton',
-        genres: 'Crime · Drama',
-        similar: [
-            { title: 'The Shawshank Redemption', img: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg' },
-            { title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' },
-            { title: 'Fight Club', img: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg' },
-        ]
-    },
-    3: {
-        title: 'The Lord of the Rings', year: '2001', rating: '94% Match · U/A 13+',
-        img: 'https://image.tmdb.org/t/p/w780/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',
-        poster: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',
-        desc: 'A meek Hobbit and eight companions set out on a journey to destroy the powerful One Ring and save Middle-earth.',
-        director: 'Peter Jackson', cast: 'Elijah Wood, Ian McKellen, Viggo Mortensen, Orlando Bloom',
-        genres: 'Fantasy · Adventure · Drama',
-        similar: [
-            { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' },
-            { title: 'Star Wars', img: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg' },
-            { title: 'Avatar', img: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' },
-        ]
-    },
-    4: {
-        title: 'Inception', year: '2010', rating: '97% Match · U/A 13+',
-        img: 'https://image.tmdb.org/t/p/w780/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg',
-        poster: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg',
-        desc: 'A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.',
-        director: 'Christopher Nolan', cast: 'Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page, Tom Hardy',
-        genres: 'Sci-Fi · Thriller · Action',
-        similar: [
-            { title: 'Interstellar', img: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' },
-            { title: 'The Dark Knight', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' },
-            { title: 'The Shawshank Redemption', img: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg' },
-        ]
-    },
-    5: { title: '12 Angry Men', year: '1957', rating: '95% Match · U', img: 'https://image.tmdb.org/t/p/w780/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg', poster: 'https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg', desc: 'A jury holdout attempts to prevent a miscarriage of justice by forcing his colleagues to reconsider the evidence.', director: 'Sidney Lumet', cast: 'Henry Fonda, Lee J. Cobb, Martin Balsam', genres: 'Drama · Crime', similar: [{ title: 'The Shawshank Redemption', img: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg' }, { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }, { title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' }] },
-    6: { title: 'Pulp Fiction', year: '1994', rating: '95% Match · A', img: 'https://image.tmdb.org/t/p/w780/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg', poster: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg', desc: 'The lives of two mob hitmen, a boxer, and a pair of bandits intertwine in four tales of violence and redemption.', director: 'Quentin Tarantino', cast: 'John Travolta, Uma Thurman, Samuel L. Jackson', genres: 'Crime · Thriller', similar: [{ title: 'Fight Club', img: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg' }, { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }, { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }] },
-    7: { title: 'Fight Club', year: '1999', rating: '92% Match · A', img: 'https://image.tmdb.org/t/p/w780/hZkgoQYus5vegHoetLkCJzb17zJ.jpg', poster: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg', desc: 'An insomniac office worker and a devil-may-care soap maker form an underground fight club.', director: 'David Fincher', cast: 'Brad Pitt, Edward Norton, Helena Bonham Carter', genres: 'Drama · Thriller', similar: [{ title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' }, { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }, { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }] },
-    8: { title: 'The Last of Us', year: '2023', rating: '99% Match · A', img: 'https://image.tmdb.org/t/p/w780/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg', poster: 'https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg', desc: 'A hardened survivor and a teenager traverse a post-pandemic world, forging an unlikely bond.', director: 'Craig Mazin', cast: 'Pedro Pascal, Bella Ramsey, Gabriel Luna', genres: 'Horror · Action · Drama', similar: [{ title: 'Stranger Things', img: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg' }, { title: 'The Witcher', img: 'https://image.tmdb.org/t/p/w500/7VS3sRdkFt9F3sHeMUqR7MgEnRz.jpg' }, { title: 'Fight Club', img: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg' }] },
-    9: { title: 'Avatar', year: '2009', rating: '88% Match · U/A', img: 'https://image.tmdb.org/t/p/w780/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', poster: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg', desc: 'A paraplegic marine is dispatched to the moon Pandora on a unique mission but becomes torn between following orders and protecting the world he feels is his home.', director: 'James Cameron', cast: 'Sam Worthington, Zoe Saldana, Sigourney Weaver', genres: 'Sci-Fi · Action · Adventure', similar: [{ title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }, { title: 'The Lord of the Rings', img: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' }, { title: 'Star Wars', img: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg' }] },
-    10: { title: 'Avengers: Infinity War', year: '2018', rating: '91% Match · U/A 13+', img: 'https://image.tmdb.org/t/p/w780/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg', poster: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg', desc: 'The Avengers and their allies must be willing to sacrifice all in an attempt to defeat the powerful Thanos.', director: 'Anthony & Joe Russo', cast: 'Robert Downey Jr., Chris Evans, Josh Brolin', genres: 'Action · Superhero · Sci-Fi', similar: [{ title: 'Avengers: Endgame', img: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg' }, { title: 'Spider-Man', img: 'https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg' }, { title: 'Avatar', img: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' }] },
-    11: { title: 'Stranger Things', year: '2016–2025', rating: '96% Match · U/A 16+', img: 'https://image.tmdb.org/t/p/w780/49WJfeN0moxb9IPfGn8AIqMGskD.jpg', poster: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg', desc: 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.', director: 'The Duffer Brothers', cast: 'Millie Bobby Brown, Finn Wolfhard, Winona Ryder', genres: 'Sci-Fi · Horror · Drama', similar: [{ title: 'The Last of Us', img: 'https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg' }, { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }, { title: 'The Witcher', img: 'https://image.tmdb.org/t/p/w500/7VS3sRdkFt9F3sHeMUqR7MgEnRz.jpg' }] },
-    12: { title: 'Wednesday', year: '2022', rating: '94% Match · U/A 16+', img: 'https://image.tmdb.org/t/p/w780/56v2KjBlU4XaOv9rVYEQypROD7P.jpg', poster: 'https://image.tmdb.org/t/p/w500/56v2KjBlU4XaOv9rVYEQypROD7P.jpg', desc: "Wednesday Addams navigates her years as a student at Nevermore Academy, attempting to master her psychic powers.", director: 'Tim Burton', cast: 'Jenna Ortega, Gwendoline Christie, Christina Ricci', genres: 'Mystery · Comedy · Horror', similar: [{ title: 'Stranger Things', img: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg' }, { title: 'The Last of Us', img: 'https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg' }, { title: 'The Witcher', img: 'https://image.tmdb.org/t/p/w500/7VS3sRdkFt9F3sHeMUqR7MgEnRz.jpg' }] },
-    13: { title: 'Money Heist', year: '2017–2021', rating: '97% Match · A', img: 'https://image.tmdb.org/t/p/w780/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg', poster: 'https://image.tmdb.org/t/p/w500/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg', desc: 'A criminal mastermind recruits eight thieves with unique skills for a heist on the Royal Mint of Spain.', director: 'Álex Pina', cast: 'Álvaro Morte, Itziar Ituño, Pedro Alonso, Úrsula Corberó', genres: 'Crime · Drama · Thriller', similar: [{ title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' }, { title: 'Fight Club', img: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg' }, { title: 'The Godfather', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }] },
-    14: { title: 'Avengers: Endgame', year: '2019', rating: '93% Match · U/A 13+', img: 'https://image.tmdb.org/t/p/w780/or06FN3Dka5tukK1e9sl16pB3iy.jpg', poster: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg', desc: 'The Avengers assemble once more in order to reverse Thanos\' actions and restore balance to the universe.', director: 'Anthony & Joe Russo', cast: 'Robert Downey Jr., Chris Evans, Mark Ruffalo', genres: 'Action · Superhero · Drama', similar: [{ title: 'Avengers: Infinity War', img: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg' }, { title: 'Spider-Man', img: 'https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg' }, { title: 'Avatar', img: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' }] },
-    15: { title: 'Spider-Man: No Way Home', year: '2021', rating: '90% Match · U/A 13+', img: 'https://image.tmdb.org/t/p/w780/5weKu49pzJCt06OPpjvT80efnQj.jpg', poster: 'https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg', desc: 'Peter Parker seeks the help of Doctor Strange to forget his secret identity, but things go wrong.', director: 'Jon Watts', cast: 'Tom Holland, Zendaya, Benedict Cumberbatch', genres: 'Action · Superhero · Fantasy', similar: [{ title: 'Avengers: Endgame', img: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg' }, { title: 'Avengers: Infinity War', img: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg' }, { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }] },
-    16: { title: 'Star Wars', year: '1977', rating: '86% Match · U', img: 'https://image.tmdb.org/t/p/w780/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg', poster: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg', desc: 'Luke Skywalker joins forces with a Jedi, a Han Solo, and two droids to liberate the galaxy.', director: 'George Lucas', cast: 'Mark Hamill, Harrison Ford, Carrie Fisher', genres: 'Sci-Fi · Fantasy · Adventure', similar: [{ title: 'Avatar', img: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' }, { title: 'The Lord of the Rings', img: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg' }, { title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }] },
-    17: { title: 'The Batman', year: '2022', rating: '88% Match · U/A 13+', img: 'https://image.tmdb.org/t/p/w780/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg', poster: 'https://image.tmdb.org/t/p/w500/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg', desc: 'When the Riddler begins terrorizing Gotham, Batman must investigate his vast criminal world.', director: 'Matt Reeves', cast: 'Robert Pattinson, Zoë Kravitz, Paul Dano', genres: 'Action · Crime · Drama', similar: [{ title: 'The Dark Knight', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }, { title: 'Joker', img: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg' }, { title: 'Avengers: Endgame', img: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg' }] },
-    18: { title: 'Joker', year: '2019', rating: '92% Match · A', img: 'https://image.tmdb.org/t/p/w780/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', poster: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg', desc: "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded by society and becomes the Joker.", director: 'Todd Phillips', cast: 'Joaquin Phoenix, Robert De Niro, Zazie Beetz', genres: 'Crime · Drama · Thriller', similar: [{ title: 'Fight Club', img: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg' }, { title: 'The Dark Knight', img: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg' }, { title: 'Pulp Fiction', img: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg' }] },
-    19: { title: 'Interstellar', year: '2014', rating: '95% Match · U', img: 'https://image.tmdb.org/t/p/w780/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg', poster: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg', desc: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity\'s survival.', director: 'Christopher Nolan', cast: 'Matthew McConaughey, Anne Hathaway, Jessica Chastain', genres: 'Sci-Fi · Adventure · Drama', similar: [{ title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }, { title: 'Avatar', img: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg' }, { title: 'Star Wars', img: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg' }] },
-    20: { title: 'The Dark Knight', year: '2008', rating: '98% Match · U/A 13+', img: 'https://image.tmdb.org/t/p/w780/3bhkrj58Vtu7enYsRolD1fZdja1.jpg', poster: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg', desc: 'Batman battles the chaos unleashed by the Joker, a criminal mastermind who wants to plunge Gotham City into anarchy.', director: 'Christopher Nolan', cast: 'Christian Bale, Heath Ledger, Aaron Eckhart', genres: 'Action · Crime · Drama', similar: [{ title: 'Inception', img: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg' }, { title: 'Joker', img: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg' }, { title: 'The Batman', img: 'https://image.tmdb.org/t/p/w500/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg' }] },
-};
 
-/* Searchable flat array */
-const ALL_MOVIES_LIST = Object.entries(MOVIES).map(([id, m]) => ({ id: Number(id), ...m }));
+'use strict';
 
-/* ============================================================
-   BILLBOARD DATA (for auto-rotation)
-   ============================================================ */
-const BILLBOARD_DATA = [
-    {
-        id: 0,
-        bg: 'https://image.tmdb.org/t/p/original/b0WmHGc8LHTdGCpceghAIsyYF3a.jpg',
-        logo: 'https://pngimg.com/uploads/witcher/witcher_PNG24.png',
-        title: 'The Witcher',
-        match: '97', badge1: '2023', badge2: 'TV-MA', badge3: '3 Seasons',
-        desc: 'Geralt of Rivia, a mutated monster-hunter for hire, journeys toward his destiny in a turbulent world where people often prove more wicked than beasts.',
-        age: '18+'
-    },
-    {
-        id: 11,
-        bg: 'https://image.tmdb.org/t/p/original/rcA35mODEqa6sPak5KMbRHbRSJF.jpg',
-        logo: null,
-        title: 'Stranger Things',
-        match: '96', badge1: '2024', badge2: 'U/A 16+', badge3: '5 Seasons',
-        desc: 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.',
-        age: '16+'
-    },
-    {
-        id: 4,
-        bg: 'https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3H31MoES.jpg',
-        logo: null,
-        title: 'Inception',
-        match: '97', badge1: '2010', badge2: 'U/A 13+', badge3: '2h 28m',
-        desc: 'A thief who steals corporate secrets through dream-sharing technology is given the task of planting an idea into the mind of a C.E.O.',
-        age: '13+'
-    },
-    {
-        id: 20,
-        bg: 'https://image.tmdb.org/t/p/original/nMKdUUepR0i5zn0y1T4CejMvMMs.jpg',
-        logo: null,
-        title: 'The Dark Knight',
-        match: '98', badge1: '2008', badge2: 'U/A 13+', badge3: '2h 32m',
-        desc: 'Batman battles the chaos unleashed by the Joker, a criminal mastermind who wants to plunge Gotham City into anarchy.',
-        age: '13+'
-    }
+/* ─── MOVIE DATABASE ─────────────────────────────────────── */
+const MOVIES = [
+  {
+    id: 1,
+    title: 'Stranger Things',
+    poster: 'https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/56v2KjBlU4XaOv9rVYEQypROD7P.jpg',
+    year: 2016, rating: 'U/A 16+', runtime: 'TV Series', match: 96,
+    genres: ['Sci-Fi', 'Horror', 'Drama'],
+    director: 'The Duffer Brothers',
+    cast: ['Millie Bobby Brown', 'Finn Wolfhard', 'Winona Ryder', 'David Harbour'],
+    desc: 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.',
+    tags: ['trending', 'originals', 'drama']
+  },
+  {
+    id: 2,
+    title: 'Wednesday',
+    poster: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/9PqD3wSIjntyJDBzMNuxuKHjrEB.jpg',
+    year: 2022, rating: 'U/A 13+', runtime: 'TV Series', match: 94,
+    genres: ['Mystery', 'Comedy', 'Horror'],
+    director: 'Tim Burton',
+    cast: ['Jenna Ortega', 'Gwendoline Christie', 'Christina Ricci'],
+    desc: 'Follows Wednesday Addams\' years as a student at Nevermore Academy, where she attempts to master her psychic ability, solve a murder mystery, and navigate new friendships.',
+    tags: ['trending', 'originals', 'newrelease']
+  },
+  {
+    id: 3,
+    title: 'Money Heist',
+    poster: 'https://image.tmdb.org/t/p/w500/gFZriCkpJYsApPZEF3jhxL4yLzG.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/1YZMlkADEMvVYXbGj9q9NfJK7jT.jpg',
+    year: 2017, rating: 'A', runtime: '5 Seasons', match: 97,
+    genres: ['Crime', 'Drama', 'Thriller'],
+    director: 'Álex Pina',
+    cast: ['Álvaro Morte', 'Úrsula Corberó', 'Itziar Ituño'],
+    desc: 'An unusual group of robbers attempt to carry out the most perfect robbery in Spanish history – stealing 2.4 billion euros from the Royal Mint of Spain.',
+    tags: ['trending', 'originals', 'top10', 'drama']
+  },
+  {
+    id: 4,
+    title: 'Inception',
+    poster: 'https://image.tmdb.org/t/p/w500/edv5CZvWj09upOsy2Y6IwDhK8bt.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/s3TBrRGB1iav7gFOCNx3H31MoES.jpg',
+    year: 2010, rating: 'U/A 13+', runtime: '2h 28m', match: 97,
+    genres: ['Sci-Fi', 'Action', 'Thriller'],
+    director: 'Christopher Nolan',
+    cast: ['Leonardo DiCaprio', 'Joseph Gordon-Levitt', 'Elliot Page', 'Tom Hardy'],
+    desc: 'A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.',
+    tags: ['trending', 'top10', 'action']
+  },
+  {
+    id: 5,
+    title: 'The Dark Knight',
+    poster: 'https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/hkBaDkMWbLaf8B1lsLMoLDTWjbq.jpg',
+    year: 2008, rating: 'U/A 13+', runtime: '2h 32m', match: 98,
+    genres: ['Action', 'Crime', 'Drama'],
+    director: 'Christopher Nolan',
+    cast: ['Christian Bale', 'Heath Ledger', 'Aaron Eckhart', 'Michael Caine'],
+    desc: 'When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.',
+    tags: ['trending', 'top10', 'action', 'drama']
+  },
+  {
+    id: 6,
+    title: 'Interstellar',
+    poster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg',
+    year: 2014, rating: 'U', runtime: '2h 49m', match: 95,
+    genres: ['Sci-Fi', 'Drama', 'Adventure'],
+    director: 'Christopher Nolan',
+    cast: ['Matthew McConaughey', 'Anne Hathaway', 'Jessica Chastain'],
+    desc: "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+    tags: ['top10', 'trending', 'drama']
+  },
+  {
+    id: 7,
+    title: 'The Shawshank Redemption',
+    poster: 'https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/kXfqcdQKsToO0OUXHcrrNCHDBzO.jpg',
+    year: 1994, rating: 'U/A 13+', runtime: '2h 22m', match: 98,
+    genres: ['Drama', 'Crime'],
+    director: 'Frank Darabont',
+    cast: ['Tim Robbins', 'Morgan Freeman', 'Bob Gunton'],
+    desc: 'Two imprisoned men bond over a number of years, finding solace and eventual redemption through acts of common decency.',
+    tags: ['top10', 'drama']
+  },
+  {
+    id: 8,
+    title: 'The Godfather',
+    poster: 'https://image.tmdb.org/t/p/w500/3bhkrj58Vtu7enYsRolD1fZdja1.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/tmU7GeKVEMvvHRSgGpMeGf5aaFo.jpg',
+    year: 1972, rating: 'U/A 16+', runtime: '2h 55m', match: 96,
+    genres: ['Crime', 'Drama'],
+    director: 'Francis Ford Coppola',
+    cast: ['Marlon Brando', 'Al Pacino', 'James Caan'],
+    desc: 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.',
+    tags: ['top10', 'drama']
+  },
+  {
+    id: 9,
+    title: 'Pulp Fiction',
+    poster: 'https://image.tmdb.org/t/p/w500/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/suaEOmPaS4DPv7fLRHjuYj7BnpP.jpg',
+    year: 1994, rating: 'A', runtime: '2h 34m', match: 95,
+    genres: ['Crime', 'Drama', 'Thriller'],
+    director: 'Quentin Tarantino',
+    cast: ['John Travolta', 'Uma Thurman', 'Samuel L. Jackson'],
+    desc: "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+    tags: ['top10', 'action']
+  },
+  {
+    id: 10,
+    title: 'Fight Club',
+    poster: 'https://image.tmdb.org/t/p/w500/hZkgoQYus5vegHoetLkCJzb17zJ.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/52AfXWuXCHn3UjD17rBruA9f5qb.jpg',
+    year: 1999, rating: 'A', runtime: '2h 19m', match: 92,
+    genres: ['Drama', 'Thriller'],
+    director: 'David Fincher',
+    cast: ['Brad Pitt', 'Edward Norton', 'Helena Bonham Carter'],
+    desc: 'An insomniac office worker and a devil-may-care soap maker form an underground fight club that evolves into something much, much more.',
+    tags: ['top10', 'drama', 'action']
+  },
+  {
+    id: 11,
+    title: 'The Last of Us',
+    poster: 'https://image.tmdb.org/t/p/w500/uDgy6hyPd82kOHh6I95FLtLnj6p.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/o1KBBn4itLkp4t4JNqPjHXBVKjL.jpg',
+    year: 2023, rating: 'A', runtime: 'TV Series', match: 99,
+    genres: ['Horror', 'Action', 'Drama'],
+    director: 'Craig Mazin',
+    cast: ['Pedro Pascal', 'Bella Ramsey', 'Gabriel Luna'],
+    desc: 'After a global catastrophe, a hardened survivor takes charge of a 14-year-old girl who may be humanity\'s last hope.',
+    tags: ['originals', 'trending', 'top10', 'action']
+  },
+  {
+    id: 12,
+    title: 'Avatar',
+    poster: 'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg',
+    year: 2009, rating: 'U/A', runtime: '2h 42m', match: 88,
+    genres: ['Sci-Fi', 'Action', 'Adventure'],
+    director: 'James Cameron',
+    cast: ['Sam Worthington', 'Zoe Saldana', 'Sigourney Weaver'],
+    desc: 'A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.',
+    tags: ['top10', 'action', 'newrelease']
+  },
+  {
+    id: 13,
+    title: 'Avengers: Infinity War',
+    poster: 'https://image.tmdb.org/t/p/w500/7WsyChQLEftFiDOVTGkv3hFpyyt.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/bOGkgRGdhrBYJSLpXaxhXVstddV.jpg',
+    year: 2018, rating: 'U/A 13+', runtime: '2h 29m', match: 91,
+    genres: ['Action', 'Superhero', 'Sci-Fi'],
+    director: 'Anthony & Joe Russo',
+    cast: ['Robert Downey Jr.', 'Chris Evans', 'Josh Brolin'],
+    desc: 'The Avengers and their allies must be willing to sacrifice all in an attempt to defeat the powerful Thanos before his blitz of devastation puts an end to the universe.',
+    tags: ['action', 'newrelease']
+  },
+  {
+    id: 14,
+    title: 'Spider-Man: No Way Home',
+    poster: 'https://image.tmdb.org/t/p/w500/5weKu49pzJCt06OPpjvT80efnQj.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/14QbnygCuTO0vl7CAFmPf1fgZfV.jpg',
+    year: 2021, rating: 'U/A 13+', runtime: '2h 28m', match: 90,
+    genres: ['Action', 'Superhero', 'Sci-Fi'],
+    director: 'Jon Watts',
+    cast: ['Tom Holland', 'Zendaya', 'Benedict Cumberbatch'],
+    desc: "With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear.",
+    tags: ['action', 'newrelease']
+  },
+  {
+    id: 15,
+    title: 'Joker',
+    poster: 'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/n6bUvigpRFqSwmPp1ZqkORlHSlY.jpg',
+    year: 2019, rating: 'A', runtime: '2h 2m', match: 92,
+    genres: ['Crime', 'Drama', 'Thriller'],
+    director: 'Todd Phillips',
+    cast: ['Joaquin Phoenix', 'Robert De Niro', 'Zazie Beetz'],
+    desc: "In Gotham City, mentally troubled comedian Arthur Fleck is disregarded and mistreated by society. He then embarks on a downward spiral of revolution and bloody crime.",
+    tags: ['drama', 'action', 'newrelease']
+  },
+  {
+    id: 16,
+    title: 'The Batman',
+    poster: 'https://image.tmdb.org/t/p/w500/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg',
+    year: 2022, rating: 'U/A 13+', runtime: '2h 56m', match: 88,
+    genres: ['Action', 'Crime', 'Mystery'],
+    director: 'Matt Reeves',
+    cast: ['Robert Pattinson', 'Zoë Kravitz', 'Paul Dano'],
+    desc: "When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption.",
+    tags: ['action', 'newrelease']
+  },
+  {
+    id: 17,
+    title: 'Lord of the Rings',
+    poster: 'https://image.tmdb.org/t/p/w500/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/vRQnzOn4HjIMX4LBq9nHhFXbsSu.jpg',
+    year: 2001, rating: 'U/A 13+', runtime: '3h 28m', match: 94,
+    genres: ['Fantasy', 'Adventure', 'Action'],
+    director: 'Peter Jackson',
+    cast: ['Elijah Wood', 'Ian McKellen', 'Viggo Mortensen'],
+    desc: "A meek Hobbit from the Shire and eight companions set out on a journey to destroy the powerful One Ring and save Middle-earth from the Dark Lord Sauron.",
+    tags: ['action', 'drama']
+  },
+  {
+    id: 18,
+    title: 'Star Wars: A New Hope',
+    poster: 'https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/zqkmTXzjkAgXmEWLRsY4UpTWCeo.jpg',
+    year: 1977, rating: 'U', runtime: '2h 5m', match: 86,
+    genres: ['Sci-Fi', 'Fantasy', 'Adventure'],
+    director: 'George Lucas',
+    cast: ['Mark Hamill', 'Harrison Ford', 'Carrie Fisher'],
+    desc: "Luke Skywalker joins forces with a Jedi Knight, a cocky pilot, a Wookiee, and two droids to save the galaxy from the Empire's world-destroying battle station.",
+    tags: ['action', 'newrelease']
+  },
+  {
+    id: 19,
+    title: '12 Angry Men',
+    poster: 'https://image.tmdb.org/t/p/w500/8VG8fDNiy50H4FedGwdSVUPoaJe.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/qqHQsStV6exghCM7zbObuYBiYxw.jpg',
+    year: 1957, rating: 'U', runtime: '1h 36m', match: 95,
+    genres: ['Drama', 'Crime'],
+    director: 'Sidney Lumet',
+    cast: ['Henry Fonda', 'Lee J. Cobb', 'Martin Balsam'],
+    desc: 'The jury in a New York City murder trial is frustrated by a single member whose skeptical caution forces them to reconsider the evidence before condemning a teenager to death.',
+    tags: ['drama']
+  },
+  {
+    id: 20,
+    title: 'Avengers: Endgame',
+    poster: 'https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg',
+    backdrop: 'https://image.tmdb.org/t/p/original/7RyHsO4yDXtBv1zUU3mTpHeQ0d5.jpg',
+    year: 2019, rating: 'U/A 13+', runtime: '3h 1m', match: 93,
+    genres: ['Action', 'Superhero', 'Sci-Fi'],
+    director: 'Anthony & Joe Russo',
+    cast: ['Robert Downey Jr.', 'Chris Evans', 'Mark Ruffalo', 'Scarlett Johansson'],
+    desc: "After the devastating events of Avengers: Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers must assemble once more in order to reverse Thanos' actions.",
+    tags: ['originals', 'action', 'trending']
+  }
 ];
 
-/* ============================================================
-   MY LIST - localStorage
-   ============================================================ */
-function getMyList() {
-    try { return JSON.parse(localStorage.getItem('nf_mylist') || '[]'); } catch { return []; }
-}
-function saveMyList(list) { localStorage.setItem('nf_mylist', JSON.stringify(list)); }
-function isInMyList(id) { return getMyList().includes(String(id)); }
-function toggleMyList(id) {
-    const list = getMyList();
-    const sid = String(id);
-    const idx = list.indexOf(sid);
-    if (idx === -1) { list.push(sid); } else { list.splice(idx, 1); }
-    saveMyList(list);
-    return idx === -1;
+/* Billboard titles (subset with good backdrops) */
+const BILLBOARD_IDS = [1, 4, 11, 3, 5];
+
+/* Row definitions */
+const ROWS = [
+  { title: 'Continue Watching',   tag: 'trending',   id: 'row-trending',   style: '' },
+  { title: 'Top 10 in India Today', tag: 'top10',    id: 'row-top10',      style: 'top10', top10: true },
+  { title: 'Netflix Originals',   tag: 'originals',  id: 'row-originals',  style: 'red-title' },
+  { title: 'Action & Adventure',  tag: 'action',     id: 'row-action',     style: '' },
+  { title: 'Drama',               tag: 'drama',      id: 'row-drama',      style: '' },
+  { title: 'New Releases',        tag: 'newrelease', id: 'row-new',        style: '' },
+];
+
+/* My List (localStorage) */
+let myList = JSON.parse(localStorage.getItem('nfx_mylist') || '[]');
+function saveList() { localStorage.setItem('nfx_mylist', JSON.stringify(myList)); }
+function isInList(id) { return myList.includes(id); }
+function toggleList(id) {
+  if (isInList(id)) { myList = myList.filter(x => x !== id); }
+  else { myList.push(id); }
+  saveList();
 }
 
-/* ============================================================
-   CONTINUE WATCHING - localStorage
-   ============================================================ */
-function getContinueWatching() {
-    try { return JSON.parse(localStorage.getItem('nf_continue') || 'null'); }
-    catch { return null; }
+/* ─── HELPERS ───────────────────────────────────────────── */
+function getMovie(id) { return MOVIES.find(m => m.id === id); }
+function moviesByTag(tag) { return MOVIES.filter(m => m.tags.includes(tag)); }
+
+function playIcon() {
+  return `<svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg>`;
 }
-function initContinueWatching() {
-    let data = getContinueWatching();
-    // Seed with random progress if first visit
-    if (!data) {
-        data = [
-            { id: 4, progress: 62 },
-            { id: 1, progress: 38 },
-            { id: 11, progress: 85 },
-            { id: 20, progress: 20 },
-        ];
-        localStorage.setItem('nf_continue', JSON.stringify(data));
-    }
-    const row = document.getElementById('continueRow');
-    if (!row) return;
-    row.innerHTML = '';
-    data.forEach(item => {
-        const m = MOVIES[item.id];
-        if (!m) return;
-        const card = document.createElement('div');
-        card.className = 'movie-card large';
-        card.dataset.movie = item.id;
-        card.innerHTML = `
-      <img src="${m.poster}" alt="${m.title}" loading="lazy" />
-      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${item.progress}%"></div></div>
-      <div class="hover-card">
-        <div class="hover-preview"><img src="${m.poster}" alt=""/></div>
-        <div class="hover-body">
-          <div class="hover-actions">
-            <button class="hc-btn hc-play" title="Continue watching"><svg width="16" height="16" viewBox="0 0 24 24" fill="black"><path d="M8 5v14l11-7z"/></svg></button>
-            <button class="hc-btn hc-add" data-id="${item.id}" title="My List"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
-            <button class="hc-btn hc-like" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg></button>
-            <button class="hc-btn hc-info" data-movie="${item.id}" title="More Info"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></button>
-          </div>
-          <div class="hover-meta"><span class="hm-match">${m.rating.split('·')[0].trim()}</span><span style="color:#46d369;font-size:.78rem;">${item.progress}% watched</span></div>
-          <div class="hover-genres">${m.genres.split('·').map(g => `<span class="hover-genre-tag">${g.trim()}</span>`).join('')}</div>
+function plusIcon(wh = 16) {
+  return `<svg width="${wh}" height="${wh}" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`;
+}
+function likeIcon(wh = 16) {
+  return `<svg width="${wh}" height="${wh}" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>`;
+}
+function downIcon(wh = 16) {
+  return `<svg width="${wh}" height="${wh}" viewBox="0 0 24 24" fill="currentColor"><path d="M16.59 8.59L12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg>`;
+}
+function checkIcon(wh = 16) {
+  return `<svg width="${wh}" height="${wh}" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+}
+
+function buildHoverCard(movie) {
+  const added = isInList(movie.id);
+  return `
+    <div class="hover-card">
+      <div class="hover-preview"><img src="${movie.poster}" alt="${movie.title}" loading="lazy"/></div>
+      <div class="hover-body">
+        <div class="hover-actions">
+          <button class="hc-btn hc-play" title="Play">${playIcon()}</button>
+          <button class="hc-btn hc-add ${added ? 'added' : ''}" data-id="${movie.id}" title="${added ? 'Remove' : 'Add to My List'}">${added ? checkIcon() : plusIcon()}</button>
+          <button class="hc-btn hc-like" title="Like">${likeIcon()}</button>
+          <button class="hc-btn hc-info" data-id="${movie.id}" title="More Info">${downIcon()}</button>
+        </div>
+        <div class="hover-meta">
+          <span class="hm-match">${movie.match}% Match</span>
+          <span class="hm-rating">${movie.rating}</span>
+          <span>${movie.runtime}</span>
+        </div>
+        <div class="hover-genres">
+          ${movie.genres.map(g => `<span class="hover-genre-tag">${g}</span>`).join('')}
         </div>
       </div>
-    `;
-        row.appendChild(card);
+    </div>`;
+}
+
+function buildMovieCard(movie, isLarge = false, top10Num = null) {
+  const cls = isLarge ? 'movie-card large' : 'movie-card';
+  if (top10Num !== null) {
+    return `
+      <div class="${cls} top10-wrap" data-id="${movie.id}">
+        <span class="top10-num">${top10Num}</span>
+        <img src="${movie.poster}" alt="${movie.title}" loading="lazy"/>
+        ${buildHoverCard(movie)}
+      </div>`;
+  }
+  return `
+    <div class="${cls}" data-id="${movie.id}">
+      <img src="${movie.poster}" alt="${movie.title}" loading="lazy"/>
+      ${buildHoverCard(movie)}
+    </div>`;
+}
+
+/* ─── PAGE DETECTION ────────────────────────────────────── */
+const page = document.body.dataset.page || '';
+
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+if (page === 'landing') {
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-question').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+      btn.setAttribute('aria-expanded', !open);
     });
-    // Rebind My List & modal buttons
-    initMyListButtons();
-    document.querySelectorAll('.hc-info[data-movie]').forEach(btn => {
-        btn.addEventListener('click', e => { e.stopPropagation(); openModal(Number(btn.dataset.movie)); });
-    });
-    document.querySelectorAll('.movie-card[data-movie]').forEach(card => {
-        card.addEventListener('click', e => { if (!e.target.closest('button')) openModal(Number(card.dataset.movie)); });
-    });
+  });
+
+  /* Scroll reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 }
 
 /* ============================================================
-   TOAST NOTIFICATIONS
+   LOGIN PAGE
    ============================================================ */
-function showToast(message, type = 'success') {
-    let container = document.querySelector('.toast-container');
-    if (!container) {
-        container = document.createElement('div');
-        container.className = 'toast-container';
-        document.body.appendChild(container);
-    }
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.innerHTML = `<span class="toast-dot ${type === 'remove' ? 'red' : ''}"></span>${message}`;
-    container.appendChild(toast);
-    setTimeout(() => { toast.classList.add('fadeout'); setTimeout(() => toast.remove(), 400); }, 2800);
-}
-
-/* ============================================================
-   BACK TO TOP
-   ============================================================ */
-function initBackToTop() {
-    const btn = document.createElement('button');
-    btn.className = 'back-to-top';
-    btn.setAttribute('aria-label', 'Back to top');
-    btn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>`;
-    document.body.appendChild(btn);
-    window.addEventListener('scroll', () => {
-        btn.classList.toggle('visible', window.scrollY > 400);
-    }, { passive: true });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-}
-
-/* ============================================================
-   FAQ ACCORDION
-   ============================================================ */
-function initFAQ() {
-    document.querySelectorAll('.faq-question').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const item = btn.closest('.faq-item');
-            const isOpen = item.classList.contains('open');
-            document.querySelectorAll('.faq-item.open').forEach(el => { el.classList.remove('open'); el.querySelector('.faq-question').setAttribute('aria-expanded', 'false'); });
-            if (!isOpen) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-        });
-    });
-}
-
-/* ============================================================
-   SCROLL REVEAL
-   ============================================================ */
-function initScrollReveal() {
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-}
-
-/* ============================================================
-   LANDING PAGE CTA
-   ============================================================ */
-function initLandingCTA() {
-    function validate(emailInput, errorEl, redirectTarget) {
-        if (!emailInput) return;
-        emailInput.addEventListener('input', () => {
-            emailInput.classList.remove('error');
-            if (errorEl) errorEl.classList.remove('visible');
-        });
-        emailInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
-        function submit() {
-            const val = emailInput.value.trim();
-            const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
-            if (!ok) {
-                emailInput.classList.add('error');
-                if (errorEl) errorEl.classList.add('visible');
-                emailInput.focus(); return;
-            }
-            window.location.href = (redirectTarget || 'login.html') + '?email=' + encodeURIComponent(val);
-        }
-        return submit;
-    }
-    const heroSubmit = validate(document.getElementById('heroEmail'), document.getElementById('heroEmailError'));
-    document.getElementById('heroGetStarted')?.addEventListener('click', () => heroSubmit && heroSubmit());
-    const faqEmail = document.getElementById('faqEmail');
-    const faqSubmit = validate(faqEmail, null);
-    document.getElementById('faqGetStarted')?.addEventListener('click', () => {
-        if (!faqEmail) return;
-        const val = faqEmail.value.trim();
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) { faqEmail.style.borderColor = '#e50914'; faqEmail.focus(); return; }
-        window.location.href = 'login.html?email=' + encodeURIComponent(val);
-    });
-}
-
-/* ============================================================
-   LOGIN FORM
-   ============================================================ */
-function initLoginForm() {
-    const form = document.getElementById('loginForm');
-    if (!form) return;
-    const params = new URLSearchParams(window.location.search);
-    const emailParam = params.get('email');
-    const emailInput = document.getElementById('loginEmail');
-    if (emailParam && emailInput) emailInput.value = emailParam;
-
-    const pwdInput = document.getElementById('loginPassword');
-    const pwdToggle = document.getElementById('pwdToggle');
-    if (pwdToggle && pwdInput) {
-        pwdToggle.addEventListener('click', () => {
-            const show = pwdInput.type === 'password';
-            pwdInput.type = show ? 'text' : 'password';
-            pwdToggle.textContent = show ? 'HIDE' : 'SHOW';
-        });
-    }
-
-    function showFeedback(inputEl, feedbackEl, msg, isError) {
-        if (!feedbackEl) return;
-        inputEl.classList.toggle('input-error', isError);
-        inputEl.classList.toggle('input-success', !isError);
-        feedbackEl.textContent = msg;
-        feedbackEl.classList.toggle('visible', !!msg);
-    }
-
+if (page === 'login') {
+  const form = document.getElementById('loginForm');
+  if (form) {
     form.addEventListener('submit', e => {
-        e.preventDefault();
-        const emailEl = document.getElementById('loginEmail');
-        const emailFb = document.getElementById('emailFeedback');
-        const passEl = document.getElementById('loginPassword');
-        const passFb = document.getElementById('passwordFeedback');
-        let valid = true;
-        if (!emailEl.value.trim()) { showFeedback(emailEl, emailFb, 'Please enter your email or phone number.', true); valid = false; }
-        else { showFeedback(emailEl, emailFb, '', false); }
-        if (!passEl.value.trim() || passEl.value.length < 4) { showFeedback(passEl, passFb, 'Your password must contain between 4 and 60 characters.', true); valid = false; }
-        else { showFeedback(passEl, passFb, '', false); }
-        if (valid) {
-            const btn = form.querySelector('.login-btn');
-            btn.textContent = 'Signing in…';
-            btn.disabled = true;
-            setTimeout(() => { window.location.href = 'profiles.html'; }, 800);
-        }
+      e.preventDefault();
+      window.location.href = 'profiles.html';
     });
+  }
 }
 
 /* ============================================================
-   BROWSE NAV
+   PROFILES PAGE
    ============================================================ */
-function initBrowseNav() {
-    const nav = document.getElementById('browseNav');
-    if (!nav) return;
-    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); }, { passive: true });
+if (page === 'profiles') {
+  document.querySelectorAll('.profile-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const name = item.dataset.name || 'User';
+      localStorage.setItem('nfx_profile', name);
+      window.location.href = 'browse.html';
+    });
+  });
 }
 
 /* ============================================================
-   SEARCH OVERLAY
+   BROWSE PAGE
    ============================================================ */
-function initSearch() {
-    const navSearch = document.getElementById('navSearch');
-    const searchBtn = document.getElementById('searchToggle');
-    const searchInput = document.getElementById('searchInput');
-    const overlay = document.getElementById('searchOverlay');
-    const resultsGrid = document.getElementById('searchGrid');
-    const resultsLabel = document.getElementById('searchResultsLabel');
-    const noResults = document.getElementById('searchNoResults');
-    if (!navSearch || !searchBtn) return;
+if (page === 'browse') {
 
-    let debounceTimer;
+  /* ── Render Rows ── */
+  const rowsContainer = document.getElementById('rowsContainer');
+  if (rowsContainer) {
+    rowsContainer.innerHTML = ROWS.map(row => {
+      const movies = moviesByTag(row.tag);
+      const cards = movies.map((m, i) => {
+        const isLarge = row.style === 'red-title' || row.tag === 'trending';
+        return buildMovieCard(m, isLarge, row.top10 ? i + 1 : null);
+      }).join('');
 
-    function performSearch(query) {
-        if (!overlay) return;
-        query = query.trim().toLowerCase();
-        if (!query) { overlay.classList.remove('open'); return; }
-        overlay.classList.add('open');
-        const results = ALL_MOVIES_LIST.filter(m =>
-            m.title.toLowerCase().includes(query) ||
-            (m.genres && m.genres.toLowerCase().includes(query)) ||
-            (m.cast && m.cast.toLowerCase().includes(query))
-        );
-        if (resultsLabel) resultsLabel.innerHTML = `Results for <span>"${query}"</span>`;
-        if (results.length === 0) {
-            if (resultsGrid) resultsGrid.innerHTML = '';
-            if (noResults) noResults.style.display = 'block';
-            return;
-        }
-        if (noResults) noResults.style.display = 'none';
-        if (resultsGrid) {
-            resultsGrid.innerHTML = results.map(m => `
-        <div class="search-result-card" onclick="openModal(${m.id})" title="${m.title}">
-          <img src="${m.poster}" alt="${m.title}" loading="lazy" onerror="this.style.background='#333'" />
-          <div class="src-label">${m.title}</div>
-        </div>
-      `).join('');
-        }
+      const titleStyle = row.style === 'red-title' ? ' style="color:#e50914"' : '';
+      const seeAll = row.top10
+        ? `<span class="row-see-all top10-badge">TOP 10</span>`
+        : `<span class="row-see-all">Explore All ›</span>`;
+
+      return `
+        <div class="content-row">
+          <div class="row-header">
+            <h2 class="row-title"${titleStyle}>${row.title}</h2>
+            ${seeAll}
+          </div>
+          <div class="slider-wrapper">
+            <button class="slider-arrow left" aria-label="Slide left">
+              <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="row-slider" id="${row.id}">${cards}</div>
+            <button class="slider-arrow right" aria-label="Slide right">
+              <svg class="arrow-icon" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  /* ── Billboard ── */
+  let billIdx = 0;
+  const billMovies = BILLBOARD_IDS.map(id => getMovie(id)).filter(Boolean);
+  const billboard = document.getElementById('billboard');
+  const bTitle = document.getElementById('billboardTitle');
+  const bDesc = document.getElementById('billboardDesc');
+  const bMatch = document.getElementById('billboardMatch');
+  const bBadge1 = document.getElementById('billboardBadge1');
+  const bBadge2 = document.getElementById('billboardBadge2');
+  const bBadge3 = document.getElementById('billboardBadge3');
+  const bMoreInfo = document.getElementById('billboardMoreInfo');
+  const bIndicators = document.getElementById('billboardIndicators');
+
+  function setBillboard(idx) {
+    const m = billMovies[idx];
+    if (!m || !billboard) return;
+    billboard.style.backgroundImage = `url('${m.backdrop}')`;
+    if (bTitle) bTitle.textContent = m.title;
+    if (bDesc) bDesc.textContent = m.desc;
+    if (bMatch) bMatch.textContent = `${m.match}% Match`;
+    if (bBadge1) bBadge1.textContent = m.year;
+    if (bBadge2) bBadge2.textContent = m.rating;
+    if (bBadge3) bBadge3.textContent = m.runtime;
+    if (bMoreInfo) bMoreInfo.dataset.id = m.id;
+    // indicators
+    if (bIndicators) {
+      bIndicators.innerHTML = billMovies.map((_, i) =>
+        `<div class="billboard-dot ${i === idx ? 'active' : ''}" data-idx="${i}"></div>`
+      ).join('');
+      bIndicators.querySelectorAll('.billboard-dot').forEach(dot => {
+        dot.addEventListener('click', () => { billIdx = +dot.dataset.idx; setBillboard(billIdx); resetTimer(); });
+      });
     }
+  }
 
-    searchBtn.addEventListener('click', () => {
-        navSearch.classList.toggle('open');
-        if (navSearch.classList.contains('open')) { searchInput?.focus(); }
-        else { overlay?.classList.remove('open'); }
-    });
+  let billTimer;
+  function resetTimer() {
+    clearInterval(billTimer);
+    billTimer = setInterval(() => { billIdx = (billIdx + 1) % billMovies.length; setBillboard(billIdx); }, 7000);
+  }
+  setBillboard(0);
+  resetTimer();
 
-    searchInput?.addEventListener('input', () => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(() => performSearch(searchInput.value), 250);
-    });
-
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            navSearch.classList.remove('open');
-            overlay?.classList.remove('open');
-        }
-    });
-
-    // Close overlay on backdrop click
-    overlay?.addEventListener('click', e => {
-        if (e.target === overlay) { overlay.classList.remove('open'); navSearch.classList.remove('open'); }
-    });
-}
-
-/* ============================================================
-   PROFILE DROPDOWN
-   ============================================================ */
-function initProfileDropdown() {
-    const profile = document.getElementById('navProfile');
-    const toggle = document.getElementById('profileToggle');
-    const nameEl = document.getElementById('profileName');
-    if (!profile || !toggle) return;
-    // Show active profile name
-    const activeName = localStorage.getItem('nf_active_profile') || 'Portfolio User';
-    if (nameEl) nameEl.textContent = activeName;
-    toggle.addEventListener('click', e => { e.stopPropagation(); profile.classList.toggle('open'); });
-    document.addEventListener('click', e => { if (!profile.contains(e.target)) profile.classList.remove('open'); });
-}
-
-/* ============================================================
-   ROW SCROLL ARROWS
-   ============================================================ */
-function initRowArrows() {
+  /* ── Sliders ── */
+  function initSliders() {
     document.querySelectorAll('.slider-wrapper').forEach(wrapper => {
-        const slider = wrapper.querySelector('.row-slider');
-        const leftArr = wrapper.querySelector('.slider-arrow.left');
-        const rightArr = wrapper.querySelector('.slider-arrow.right');
-        if (!slider) return;
-        const amount = () => slider.clientWidth * 0.75;
-        leftArr?.addEventListener('click', () => slider.scrollBy({ left: -amount(), behavior: 'smooth' }));
-        rightArr?.addEventListener('click', () => slider.scrollBy({ left: amount(), behavior: 'smooth' }));
+      const slider = wrapper.querySelector('.row-slider');
+      const leftBtn = wrapper.querySelector('.slider-arrow.left');
+      const rightBtn = wrapper.querySelector('.slider-arrow.right');
+      if (!slider) return;
+      const scrollAmt = () => slider.clientWidth * 0.85;
+      leftBtn?.addEventListener('click', () => slider.scrollBy({ left: -scrollAmt(), behavior: 'smooth' }));
+      rightBtn?.addEventListener('click', () => slider.scrollBy({ left: scrollAmt(), behavior: 'smooth' }));
     });
-}
+  }
+  initSliders();
 
-/* ============================================================
-   MY LIST BUTTONS
-   ============================================================ */
-function initMyListButtons() {
-    function updateBtn(id) {
-        const inList = isInMyList(id);
-        document.querySelectorAll(`.hc-add[data-id="${id}"]`).forEach(btn => {
-            btn.classList.toggle('added', inList);
-            btn.title = inList ? 'Remove from My List' : 'Add to My List';
-            btn.innerHTML = inList
-                ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>'
-                : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>';
-        });
-    }
-    document.querySelectorAll('.hc-add[data-id]').forEach(btn => {
-        updateBtn(btn.dataset.id);
-        btn.addEventListener('click', e => {
-            e.stopPropagation();
-            const added = toggleMyList(btn.dataset.id);
-            updateBtn(btn.dataset.id);
-            const movie = MOVIES[btn.dataset.id];
-            showToast(added ? `Added to My List` : `Removed from My List`, added ? 'success' : 'remove');
-        });
-    });
-}
+  /* ── Modal ── */
+  const modal = document.getElementById('movieModal');
+  const modalClose = document.getElementById('modalClose');
+  const modalHeroImg = document.getElementById('modalHeroImg');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalDirector = document.getElementById('modalDirector');
+  const modalYear = document.getElementById('modalYear');
+  const modalRating = document.getElementById('modalRating');
+  const modalCast = document.getElementById('modalCast');
+  const modalGenres = document.getElementById('modalGenres');
+  const modalSimilar = document.getElementById('modalSimilar');
+  const modalAddBtn = document.getElementById('modalAddBtn');
+  let currentModalMovie = null;
 
-/* ============================================================
-   BILLBOARD AUTO-ROTATION
-   ============================================================ */
-let billboardTimer = null;
-let currentBillboard = 0;
-
-function setBillboard(idx) {
-    const d = BILLBOARD_DATA[idx];
-    const bg = document.getElementById('billboard');
-    const logo = document.getElementById('billboardLogo');
-    const titleText = document.getElementById('billboardTitleText');
-    const matchEl = document.getElementById('billboardMatch');
-    const badge1 = document.getElementById('billboardBadge1');
-    const badge2 = document.getElementById('billboardBadge2');
-    const badge3 = document.getElementById('billboardBadge3');
-    const descEl = document.getElementById('billboardDesc');
-    const moreBtn = document.getElementById('billboardMoreInfo');
-
-    if (bg) bg.style.backgroundImage = `url('${d.bg}')`;
-    if (logo) {
-        if (d.logo) { logo.src = d.logo; logo.style.display = ''; if (titleText) titleText.style.display = 'none'; }
-        else { logo.style.display = 'none'; if (titleText) { titleText.style.display = 'block'; titleText.textContent = d.title; } }
-    }
-    if (matchEl) matchEl.textContent = `${d.match}% Match`;
-    if (badge1) badge1.textContent = d.badge1;
-    if (badge2) badge2.textContent = d.badge2;
-    if (badge3) badge3.textContent = d.badge3;
-    if (descEl) descEl.textContent = d.desc;
-    if (moreBtn) moreBtn.dataset.movie = d.id;
-
-    // Update dots
-    document.querySelectorAll('.bill-dot').forEach((dot, i) => dot.classList.toggle('active', i === idx));
-
-    // Fade in content
-    const content = document.querySelector('.billboard-content');
-    if (content) { content.style.opacity = '0'; setTimeout(() => { content.style.transition = 'opacity 0.7s'; content.style.opacity = '1'; }, 50); }
-}
-
-function initBillboardRotation() {
-    if (!document.getElementById('billboard')) return;
-
-    // Build indicator dots
-    const indicators = document.querySelector('.billboard-indicators');
-    if (indicators) {
-        indicators.innerHTML = BILLBOARD_DATA.map((_, i) =>
-            `<button class="bill-dot ${i === 0 ? 'active' : ''}" aria-label="Show ${i + 1}" data-idx="${i}"></button>`
-        ).join('');
-        indicators.querySelectorAll('.bill-dot').forEach(dot => {
-            dot.addEventListener('click', () => {
-                clearInterval(billboardTimer);
-                currentBillboard = Number(dot.dataset.idx);
-                setBillboard(currentBillboard);
-                startBillboardTimer();
-            });
-        });
-    }
-
-    function startBillboardTimer() {
-        billboardTimer = setInterval(() => {
-            currentBillboard = (currentBillboard + 1) % BILLBOARD_DATA.length;
-            setBillboard(currentBillboard);
-        }, 7000);
-    }
-    startBillboardTimer();
-}
-
-/* ============================================================
-   MOVIE MODAL
-   ============================================================ */
-let currentModalMovieId = null;
-
-function openModal(movieId) {
-    const modal = document.getElementById('movieModal');
-    if (!modal) return;
-    currentModalMovieId = movieId;
-    const movie = MOVIES[movieId];
-    if (!movie) return;
-
-    document.getElementById('modalTitle').textContent = movie.title || '';
-    document.getElementById('modalDesc').textContent = movie.desc || '';
-    document.getElementById('modalDirector').textContent = movie.director || '';
-    document.getElementById('modalYear').textContent = movie.year || '';
-    document.getElementById('modalRating').textContent = movie.rating || '';
-    document.getElementById('modalCast').textContent = movie.cast || '';
-    document.getElementById('modalGenres').textContent = movie.genres || '';
-
-    const heroImg = document.getElementById('modalHeroImg');
-    heroImg.src = movie.img || movie.poster || '';
-    heroImg.alt = movie.title || '';
-
-    const similarGrid = document.getElementById('modalSimilar');
-    similarGrid.innerHTML = (movie.similar || []).map(s => `
-    <div class="similar-card" onclick="openModal(${ALL_MOVIES_LIST.find(m => m.title === s.title)?.id || 0})">
-      <img src="${s.img}" alt="${s.title}" loading="lazy" />
-      <div class="similar-card-body"><div class="similar-card-title">${s.title}</div></div>
-    </div>`).join('');
-
-    const addBtn = document.getElementById('modalAddBtn');
-    const updateAddBtn = () => {
-        const inList = isInMyList(movieId);
-        addBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="white">${inList ? '<path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>' : '<path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6v2z"/>'
-            }</svg> ${inList ? 'In My List' : 'My List'}`;
-    };
-    updateAddBtn();
-    addBtn.onclick = () => { const added = toggleMyList(movieId); updateAddBtn(); showToast(added ? 'Added to My List' : 'Removed from My List', added ? 'success' : 'remove'); };
-
+  function openModal(id) {
+    const m = getMovie(+id);
+    if (!m || !modal) return;
+    currentModalMovie = m;
+    modalHeroImg.src = m.backdrop || m.poster;
+    modalTitle.textContent = m.title;
+    modalDesc.textContent = m.desc;
+    modalDirector.textContent = m.director;
+    modalYear.textContent = m.year;
+    modalRating.textContent = m.rating;
+    modalCast.innerHTML = m.cast.map(c => `<span class="modal-tag">${c}</span>`).join('');
+    modalGenres.innerHTML = m.genres.map(g => `<span class="modal-tag">${g}</span>`).join('');
+    // similar: same first genre
+    const similar = MOVIES.filter(x => x.id !== m.id && x.genres.some(g => m.genres.includes(g))).slice(0, 6);
+    modalSimilar.innerHTML = similar.map(s => `
+      <div class="modal-similar-card" data-id="${s.id}">
+        <img src="${s.poster}" alt="${s.title}" loading="lazy"/>
+        <div class="modal-similar-card-info"><p>${s.title} (${s.year})</p></div>
+      </div>`).join('');
+    updateModalAddBtn();
     modal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-}
+    // similar card clicks
+    modalSimilar.querySelectorAll('.modal-similar-card').forEach(c => {
+      c.addEventListener('click', () => openModal(+c.dataset.id));
+    });
+  }
 
-function closeModal() {
-    const modal = document.getElementById('movieModal');
+  function updateModalAddBtn() {
+    if (!currentModalMovie || !modalAddBtn) return;
+    const inList = isInList(currentModalMovie.id);
+    modalAddBtn.innerHTML = `${inList ? checkIcon(20) : plusIcon(20)} ${inList ? 'In My List' : 'My List'}`;
+  }
+
+  modalAddBtn?.addEventListener('click', () => {
+    if (!currentModalMovie) return;
+    toggleList(currentModalMovie.id);
+    updateModalAddBtn();
+    refreshAddButtons();
+  });
+
+  function closeModal() {
     if (!modal) return;
     modal.classList.add('hidden');
     document.body.style.overflow = '';
-    currentModalMovieId = null;
-}
+    currentModalMovie = null;
+  }
+  modalClose?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-function initModal() {
-    const modal = document.getElementById('movieModal');
-    if (!modal) return;
-    document.getElementById('modalClose')?.addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  /* Modal from billboard */
+  bMoreInfo?.addEventListener('click', () => openModal(+bMoreInfo.dataset.id));
 
-    document.getElementById('billboardMoreInfo')?.addEventListener('click', () => openModal(BILLBOARD_DATA[currentBillboard]?.id || 0));
-
-    document.querySelectorAll('.hc-info[data-movie]').forEach(btn => {
-        btn.addEventListener('click', e => { e.stopPropagation(); openModal(Number(btn.dataset.movie)); });
+  /* ── Card interactions (delegated) ── */
+  function refreshAddButtons() {
+    document.querySelectorAll('.hc-add').forEach(btn => {
+      const id = +btn.dataset.id;
+      const added = isInList(id);
+      btn.classList.toggle('added', added);
+      btn.innerHTML = added ? checkIcon() : plusIcon();
+      btn.title = added ? 'Remove from My List' : 'Add to My List';
     });
-    document.querySelectorAll('.movie-card[data-movie]').forEach(card => {
-        card.addEventListener('click', e => { if (!e.target.closest('button')) openModal(Number(card.dataset.movie)); });
+  }
+
+  document.addEventListener('click', e => {
+    const addBtn = e.target.closest('.hc-add');
+    if (addBtn) {
+      e.stopPropagation();
+      const id = +addBtn.dataset.id;
+      toggleList(id);
+      refreshAddButtons();
+      return;
+    }
+    const infoBtn = e.target.closest('.hc-info');
+    if (infoBtn) {
+      e.stopPropagation();
+      openModal(+infoBtn.dataset.id);
+      return;
+    }
+    const card = e.target.closest('.movie-card, .top10-wrap');
+    if (card && !e.target.closest('.hc-btn')) {
+      openModal(+(card.dataset.id));
+    }
+  });
+
+  /* ── Search ── */
+  const navSearch = document.getElementById('navSearch');
+  const searchToggle = document.getElementById('searchToggle');
+  const searchInput = document.getElementById('searchInput');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchGrid = document.getElementById('searchGrid');
+  const searchLabel = document.getElementById('searchResultsLabel');
+  const searchNoResults = document.getElementById('searchNoResults');
+
+  searchToggle?.addEventListener('click', () => {
+    navSearch?.classList.toggle('open');
+    if (navSearch?.classList.contains('open')) searchInput?.focus();
+    else { searchInput.value = ''; closeSearch(); }
+  });
+
+  searchInput?.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) { closeSearch(); return; }
+    const results = MOVIES.filter(m =>
+      m.title.toLowerCase().includes(q) ||
+      m.genres.some(g => g.toLowerCase().includes(q))
+    );
+    renderSearch(q, results);
+  });
+
+  function renderSearch(q, results) {
+    if (!searchOverlay) return;
+    searchOverlay.classList.add('open');
+    if (searchLabel) searchLabel.innerHTML = `Results for <span>"${q}"</span>`;
+    if (searchNoResults) searchNoResults.style.display = results.length ? 'none' : 'block';
+    if (searchGrid) {
+      searchGrid.innerHTML = results.map((m, i) => `
+        <div class="search-card" data-id="${m.id}" style="animation-delay:${i * 0.04}s">
+          <img src="${m.poster}" alt="${m.title}" loading="lazy"/>
+        </div>`).join('');
+      searchGrid.querySelectorAll('.search-card').forEach(c => {
+        c.addEventListener('click', () => openModal(+c.dataset.id));
+      });
+    }
+  }
+
+  function closeSearch() {
+    searchOverlay?.classList.remove('open');
+    if (searchGrid) searchGrid.innerHTML = '';
+  }
+
+  /* ── Navbar scroll ── */
+  const browseNav = document.getElementById('browseNav');
+  window.addEventListener('scroll', () => {
+    browseNav?.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Profile dropdown ── */
+  const navProfile = document.getElementById('navProfile');
+  document.getElementById('profileToggle')?.addEventListener('click', e => {
+    e.stopPropagation();
+    navProfile?.classList.toggle('open');
+  });
+  document.addEventListener('click', () => navProfile?.classList.remove('open'));
+
+  /* Profile name from localStorage */
+  const profileEl = document.getElementById('profileInitial');
+  const name = localStorage.getItem('nfx_profile') || 'Nishant';
+  if (profileEl) profileEl.textContent = name.charAt(0).toUpperCase();
+  const dropdownName = document.getElementById('profileDropdownName');
+  if (dropdownName) dropdownName.textContent = name;
+
+  /* Sign out */
+  document.getElementById('signOutBtn')?.addEventListener('click', () => {
+    localStorage.removeItem('nfx_profile');
+    window.location.href = 'login.html';
+  });
+
+  /* ── Nav links active ── */
+  document.querySelectorAll('.browse-nav-links a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.browse-nav-links a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
     });
-}
+  });
 
-/* ============================================================
-   PROFILE NAME in nav
-   ============================================================ */
-function initProfileName() {
-    const el = document.getElementById('profileName');
-    if (el) el.textContent = (localStorage.getItem('nf_active_profile') || 'P')[0].toUpperCase();
+  /* Initial add button state */
+  refreshAddButtons();
 }
-
-/* ============================================================
-   INIT
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-    initFAQ();
-    initScrollReveal();
-    initLandingCTA();
-    initLoginForm();
-    initBrowseNav();
-    initSearch();
-    initProfileDropdown();
-    initRowArrows();
-    initMyListButtons();
-    initModal();
-    initContinueWatching();
-    initBillboardRotation();
-    initBackToTop();
-    initProfileName();
-});
