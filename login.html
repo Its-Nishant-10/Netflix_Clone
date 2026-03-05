@@ -5,50 +5,161 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Netflix — Sign In (Portfolio Clone)</title>
+    <meta name="description" content="This is a portfolio/educational clone of Netflix Sign In page. Not affiliated with or endorsed by Netflix. Built for learning purposes only." />
+    <title>Netflix UI Clone — Portfolio Project by Nishant Nahar</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+        /* ===== DEMO BANNER ===== */
+        .demo-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: #1a1a2e;
+            border-bottom: 3px solid #e50914;
+            color: #fff;
+            text-align: center;
+            padding: 10px 20px;
+            font-family: 'Helvetica Neue', sans-serif;
+            font-size: 14px;
+            z-index: 99999;
+            line-height: 1.5;
+        }
+        .demo-banner strong { color: #ff6b6b; }
+        .demo-banner a { color: #7ec8e3; text-decoration: underline; }
+        body { padding-top: 55px; }
+
+        /* ===== DEMO OVERLAY on FORM ===== */
+        .demo-form-overlay {
+            background: rgba(0,0,0,0.85);
+            border: 2px dashed #e50914;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            font-family: 'Helvetica Neue', sans-serif;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+        .demo-form-overlay .demo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .demo-form-overlay h2 {
+            color: #e50914;
+            font-size: 1.2rem;
+            margin: 0 0 8px;
+        }
+        .demo-form-overlay p {
+            font-size: 0.88rem;
+            color: #ccc;
+            margin: 0 0 16px;
+            line-height: 1.5;
+        }
+        .demo-form-overlay .portfolio-link {
+            display: inline-block;
+            background: #e50914;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .demo-form-overlay .portfolio-link:hover { background: #b20610; }
+
+        /* Visual-only (non-functional) input mockup */
+        .mock-input-group {
+            position: relative;
+            margin: 14px 0;
+            text-align: left;
+        }
+        .mock-input {
+            width: 100%;
+            padding: 16px 16px 6px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            color: #aaa;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            cursor: not-allowed;
+            pointer-events: none;
+            font-style: italic;
+        }
+        .mock-label {
+            position: absolute;
+            top: 5px;
+            left: 14px;
+            font-size: 0.72rem;
+            color: #aaa;
+        }
+        .mock-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(229,9,20,0.25);
+            border: 2px dashed #e50914;
+            border-radius: 4px;
+            color: #888;
+            font-size: 1rem;
+            cursor: not-allowed;
+            margin-top: 16px;
+            font-style: italic;
+        }
+    </style>
 </head>
 
 <body class="login-page">
+    <!-- ⚠️ PERMANENT DEMO BANNER — clearly identifies this as a non-functional clone -->
+    <div class="demo-banner" role="banner">
+        ⚠️ <strong>PORTFOLIO PROJECT — NOT REAL NETFLIX.</strong>
+        This page is a <strong>front-end UI clone</strong> built for educational purposes by
+        <a href="https://its-nishant-10.github.io/portfolio_website/" target="_blank" rel="noopener">Nishant Nahar</a>.
+        No login functionality exists. Do not enter real credentials.
+    </div>
+
     <nav class="login-nav">
         <a href="index.html" class="logo">NETFLIX</a>
     </nav>
+
     <main class="login-main">
         <div class="login-card">
-            <div style="background-color: #e50914; color: white; padding: 10px; margin-bottom: 15px; border-radius: 4px; font-size: 14px; text-align: center;">
-                <strong>Notice:</strong> This is a portfolio project. Do not enter actual credentials here.
+            <!-- DEMO NOTICE — replaces the real form -->
+            <div class="demo-form-overlay">
+                <span class="demo-icon">🎓</span>
+                <h2>This is a UI Demo — No Login Here</h2>
+                <p>
+                    This Sign In page is a <strong>non-functional front-end clone</strong> built to practise
+                    UI layout and CSS skills. There is <strong>no backend, no data collection, and no
+                    authentication</strong>. Nothing you type here is stored or transmitted anywhere.
+                </p>
+                <a href="https://its-nishant-10.github.io/portfolio_website/" class="portfolio-link" target="_blank" rel="noopener">
+                    View My Portfolio ↗
+                </a>
             </div>
-            <h1>Sign In</h1>
-            <div id="loginForm" class="form-standin">
-                <div class="input-group">
-                    <input type="text" id="loginEmail" placeholder=" " autocomplete="username" required />
-                    <label for="loginEmail">Email or phone number</label>
-                    <div class="input-feedback" id="emailFeedback"></div>
+
+            <!-- VISUAL-ONLY mockup of input fields (non-interactive, purely decorative) -->
+            <div aria-hidden="true">
+                <div class="mock-input-group">
+                    <span class="mock-label">Email or phone number (display only)</span>
+                    <div class="mock-input">[ visual mockup — not a real input ]</div>
                 </div>
-                <div class="input-group">
-                    <input type="text" id="loginPassword" placeholder=" " autocomplete="off" />
-                    <label for="loginPassword">Password</label>
-                    <button type="button" class="pwd-toggle" id="pwdToggle">SHOW</button>
-                    <div class="input-feedback" id="passwordFeedback"></div>
+                <div class="mock-input-group">
+                    <span class="mock-label">Password (display only)</span>
+                    <div class="mock-input">[ visual mockup — not a real input ]</div>
                 </div>
-                <button type="button" class="login-btn" onclick="alert('This is a demo! Login functionality is disabled for security reasons.')">Sign In</button>
-            </div>
-            <div class="login-or">OR</div>
-            <button class="login-code-btn" type="button" onclick="alert('Sign-in with code coming soon!')">Use a sign-in
-                code</button>
-            <div class="login-help">
-                <label class="remember-label">
-                    <input type="checkbox" id="rememberMe" /> Remember me
-                </label>
-                <a href="#">Need help?</a>
-            </div>
-            <div class="login-signup">New to Netflix? <a href="index.html">Sign up now</a>.</div>
-            <div class="login-recaptcha">
-                This page is protected by Google reCAPTCHA to ensure you're not a bot. <a href="#">Learn more.</a>
+                <div class="mock-btn" aria-hidden="true">Sign In (disabled — demo only)</div>
             </div>
         </div>
     </main>
-    <p class="login-footer-text">© 2025 Netflix Clone — Portfolio Project</p>
+
+    <p class="login-footer-text">
+        © 2025 Netflix Clone — Educational UI Portfolio Project by
+        <a href="https://its-nishant-10.github.io/portfolio_website/" style="color:#aaa;" target="_blank" rel="noopener">Nishant Nahar</a>.
+        Not affiliated with Netflix, Inc.
+    </p>
+
     <script src="script.js"></script>
 </body>
 

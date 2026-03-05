@@ -4,17 +4,32 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Netflix Clone — Portfolio Project</title>
+    <title>Netflix UI Clone — Educational Portfolio Project by Nishant Nahar</title>
     <meta name="description"
-        content="This is a portfolio project clone of Netflix for educational purposes only. Not affiliated with Netflix." />
+        content="This is a non-functional educational front-end UI clone of Netflix, built as a portfolio project by Nishant Nahar. No login, no data collection, not affiliated with Netflix, Inc." />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="keywords" content="portfolio project, educational clone, Netflix UI clone, front-end practice, Nishant Nahar" />
     <link rel="stylesheet" href="style.css" />
+    <style>
+        .edu-banner {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: #1a1a2e; border-bottom: 3px solid #e50914;
+            color: #fff; text-align: center; padding: 10px 20px;
+            font-family: 'Helvetica Neue', sans-serif; font-size: 13px;
+            z-index: 99999; line-height: 1.5; box-sizing: border-box;
+        }
+        .edu-banner strong { color: #ff6b6b; }
+        .edu-banner a { color: #7ec8e3; }
+        body { padding-top: 52px; }
+    </style>
 </head>
 
 <body>
-    <!-- Portfolio Notice -->
-    <div style="background-color: #e50914; color: white; padding: 12px; text-align: center; font-family: sans-serif; position: relative; z-index: 10000; width: 100%;">
-        <strong>Educational Purpose Only:</strong> This is a developer portfolio clone project and is not affiliated with Netflix. Do not enter real credentials.
+    <!-- EDUCATIONAL PORTFOLIO DISCLAIMER — required for Google Safe Browsing compliance -->
+    <div class="edu-banner" role="banner">
+        🎓 <strong>PORTFOLIO / EDUCATIONAL PROJECT — NOT REAL NETFLIX.</strong>
+        Built by <a href="https://its-nishant-10.github.io/portfolio_website/" target="_blank" rel="noopener">Nishant Nahar</a> to practise front-end skills.
+        <strong>No data is collected. No login works. Not affiliated with Netflix, Inc.</strong>
     </div>
     <!-- ===== LANDING HERO ===== -->
     <section class="hero-section" id="hero">
@@ -37,19 +52,12 @@
         <div class="hero-content">
             <h1>Unlimited movies, TV shows and more</h1>
             <p class="hero-sub">Watch anywhere. Cancel anytime.</p>
-            <p class="hero-cta-label">Ready to watch? Enter your email to create or restart your membership.</p>
-            <div class="hero-cta">
-                <input type="email" id="heroEmail" class="hero-email-input" placeholder="Email address"
-                    autocomplete="email" />
-                <button class="btn btn-red hero-cta-btn" id="heroGetStarted">
-                    Get Started
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
-                        <path d="M8 5l8 7-8 7" stroke="white" stroke-width="2.5" stroke-linecap="round"
-                            stroke-linejoin="round" fill="none" />
-                    </svg>
-                </button>
+            <p class="hero-cta-label">📌 <strong>Demo Only</strong> — This is a non-functional UI clone for portfolio purposes. No real sign-up here.</p>
+            <div class="hero-cta" style="justify-content: center;">
+                <a href="https://its-nishant-10.github.io/portfolio_website/" class="btn btn-red hero-cta-btn" target="_blank" rel="noopener" style="text-decoration:none;">
+                    View Portfolio ↗
+                </a>
             </div>
-            <div class="hero-email-error" id="heroEmailError">Please enter a valid email address.</div>
         </div>
 
     </section>
@@ -235,17 +243,11 @@
 
         <!-- Bottom CTA -->
         <div class="faq-cta">
-            <p>Ready to watch? Enter your email to create or restart your membership.</p>
+            <p>🎓 This is an educational front-end clone — visit the real <a href="https://www.netflix.com" target="_blank" rel="noopener" style="color:#e50914;">Netflix.com</a> to sign up.</p>
             <div class="faq-email-row">
-                <input type="email" id="faqEmail" class="hero-email-input" placeholder="Email address"
-                    style="min-width: 300px;" />
-                <button class="btn btn-red hero-cta-btn" id="faqGetStarted" style="font-size:1.1rem;padding:14px 24px;">
-                    Get Started
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <path d="M8 5l8 7-8 7" stroke="white" stroke-width="2.5" stroke-linecap="round"
-                            stroke-linejoin="round" />
-                    </svg>
-                </button>
+                <a href="https://its-nishant-10.github.io/portfolio_website/" class="btn btn-red hero-cta-btn" target="_blank" rel="noopener" style="text-decoration:none;font-size:1.1rem;padding:14px 24px;">
+                    View My Portfolio ↗
+                </a>
             </div>
         </div>
     </section>
