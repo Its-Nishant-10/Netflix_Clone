@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Sign In — Notflux</title>
+  <title>Demo Login — StreamFlix</title>
   <link rel="stylesheet" href="style.css"/>
   <style>
     /* Fake input fields — contenteditable divs.
@@ -55,12 +55,15 @@
 <body class="login-page" data-page="login">
 
   <nav class="login-nav">
-    <a href="index.html" class="logo">NOTFLUX</a>
+    <a href="index.html" class="logo">STREAMFLIX</a>
   </nav>
 
   <main class="login-main">
     <div class="login-card">
-      <h1>Sign In</h1>
+      <h1>Demo Login</h1>
+      <p style="background:rgba(255,180,0,.15);border:1px solid rgba(255,180,0,.4);border-radius:6px;padding:10px 14px;font-size:.82rem;color:#f5c842;margin-bottom:16px;line-height:1.5;">
+        ⚠️ <strong>Demo UI only.</strong> This is a portfolio project and does not collect or store real credentials. Any input you enter is never transmitted anywhere.
+      </p>
 
       <!-- NO <form>, NO <input> — completely invisible to password managers -->
       <div id="loginBox">
@@ -88,17 +91,17 @@
           <span class="fake-placeholder">Password</span>
         </div>
 
-        <button class="signin-btn" id="fakeSignIn">Sign In</button>
+        <button class="signin-btn" id="fakeSignIn">Demo Sign In</button>
       </div>
 
       <p class="login-alt">
-        New to Notflux? <a href="index.html">Sign up now.</a>
+        New to StreamFlix? <a href="index.html">Learn more.</a>
       </p>
     </div>
   </main>
 
   <p class="login-footer-text">
-    &copy; 2025 Notflux by Nishant Nahar. Not affiliated with Netflix, Inc.
+    &copy; 2025 StreamFlix &mdash; Demo UI by Nishant Nahar. Not affiliated with Netflix, Inc.
   </p>
 
   <script src="script.js"></script>

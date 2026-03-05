@@ -1,5 +1,5 @@
 /* ============================================================
-   NOTFLUX — script.js (Full Rewrite)
+   STREAMFLIX — script.js
    Central data + all page logic
    ============================================================ */
 
@@ -256,7 +256,7 @@ const BILLBOARD_IDS = [1, 4, 11, 3, 5];
 const ROWS = [
   { title: 'Continue Watching',   tag: 'trending',   id: 'row-trending',   style: '' },
   { title: 'Top 10 in India Today', tag: 'top10',    id: 'row-top10',      style: 'top10', top10: true },
-  { title: 'Notflux Originals',   tag: 'originals',  id: 'row-originals',  style: 'red-title' },
+  { title: 'StreamFlix Originals',   tag: 'originals',  id: 'row-originals',  style: 'red-title' },
   { title: 'Action & Adventure',  tag: 'action',     id: 'row-action',     style: '' },
   { title: 'Drama',               tag: 'drama',      id: 'row-drama',      style: '' },
   { title: 'New Releases',        tag: 'newrelease', id: 'row-new',        style: '' },
